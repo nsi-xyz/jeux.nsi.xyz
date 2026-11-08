@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="jeux.nsi.xyz">
+	<defs>
+		<linearGradient id="g" x1="10" y1="8" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+			<stop offset="0" stop-color="#9dbcff"/>
+			<stop offset="1" stop-color="#3d73f0"/>
+		</linearGradient>
+	</defs>
+	<rect width="64" height="64" rx="16" fill="#070b14"/>
+	<path d="M18 19h28a10 10 0 0 1 10 10v6a10 10 0 0 1-17 7.2L37 40H27l-2 2.2A10 10 0 0 1 8 35v-6a10 10 0 0 1 10-10Z" fill="url(#g)"/>
+	<circle cx="23" cy="30" r="3" fill="#070b14"/>
+	<circle cx="41" cy="30" r="3" fill="#070b14"/>
+	<path d="M31 25v10M26 30h10" stroke="#070b14" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

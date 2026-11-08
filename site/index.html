@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<title>jeux.nsi.xyz — Les jeux des élèves de NSI</title>
+	<meta name="description" content="Découvrez les jeux et applications web imaginés par les élèves de spécialité NSI. Des projets publiés par leurs professeurs, à jouer directement dans le navigateur.">
+	<meta name="robots" content="index, follow">
+	<meta name="theme-color" content="#070b14">
+	<meta name="color-scheme" content="dark">
+	<link rel="canonical" href="https://jeux.nsi.xyz/">
+	<link rel="preconnect" href="https://projets.nsi.xyz" crossorigin>
+	<link rel="dns-prefetch" href="https://projets.nsi.xyz">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="jeux.nsi.xyz">
+	<meta property="og:url" content="https://jeux.nsi.xyz/">
+	<meta property="og:title" content="jeux.nsi.xyz — Les jeux des élèves de NSI">
+	<meta property="og:description" content="Des jeux et applications web imaginés par des élèves de spécialité NSI.">
+	<meta property="og:locale" content="fr_FR">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="jeux.nsi.xyz — Les jeux des élèves de NSI">
+	<meta name="twitter:description" content="Des jeux et applications web imaginés par des élèves de spécialité NSI.">
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "CollectionPage",
+		"name": "jeux.nsi.xyz — Les jeux des élèves de NSI",
+		"description": "Des jeux et applications web imaginés par des élèves de spécialité NSI.",
+		"url": "https://jeux.nsi.xyz/",
+		"inLanguage": "fr",
+		"isPartOf": {
+			"@type": "WebSite",
+			"name": "nsi.xyz",
+			"url": "https://nsi.xyz"
+		}
+	}
+	</script>
+	<link rel="icon" href="favicon.svg" type="image/svg+xml">
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+	<a class="skip-link" href="#galerie">Aller à la galerie</a>
+
+	<header class="site-header">
+		<div class="wrap site-header__inner">
+			<a class="brand" href="/" aria-label="jeux.nsi.xyz, accueil">
+				<span class="brand__mark" aria-hidden="true">
+					<svg viewBox="0 0 32 32" role="img" focusable="false">
+						<path d="M9 9h14a5 5 0 0 1 5 5v4a5 5 0 0 1-8.5 3.6L18 20h-4l-1.5 1.6A5 5 0 0 1 4 18v-4a5 5 0 0 1 5-5Z" fill="currentColor"/>
+						<circle cx="11" cy="15" r="1.6" fill="#070b14"/>
+						<circle cx="21" cy="15" r="1.6" fill="#070b14"/>
+					</svg>
+				</span>
+				<span class="brand__text">jeux<span>.</span>nsi<span>.</span>xyz</span>
+			</a>
+			<nav class="site-nav" aria-label="Sites NSI">
+				<a href="https://art.nsi.xyz/">Art</a>
+				<a href="https://nsi.xyz/">nsi.xyz</a>
+			</nav>
+		</div>
+	</header>
+
+	<main>
+		<section class="hero wrap" aria-labelledby="hero-title">
+			<p class="eyebrow">Galerie publique</p>
+			<h1 id="hero-title">Des jeux nés<br><span>d’une ligne de code.</span></h1>
+			<p class="hero__lede">
+				Jeux d’arcade, stratégie, plateformes ou expériences interactives :
+				découvre les projets web imaginés par les élèves de spécialité NSI.
+			</p>
+			<div class="hero__meta" aria-live="polite">
+				<span class="chip" id="project-count">Chargement…</span>
+				<span class="chip chip--ghost">Publication validée par le professeur</span>
+			</div>
+		</section>
+
+		<section id="galerie" class="wrap gallery" aria-labelledby="gallery-title">
+			<div class="gallery__head">
+				<div>
+					<h2 id="gallery-title">Les projets</h2>
+					<p class="gallery__sub" id="gallery-sub">La galerie se prépare.</p>
+				</div>
+				<div class="toolbar" role="search">
+					<label class="field">
+						<span class="field__label">Rechercher</span>
+						<input id="search" type="search" placeholder="Titre, auteur, mot-clé" autocomplete="off">
+					</label>
+					<label class="field">
+						<span class="field__label">Année</span>
+						<select id="year-filter">
+							<option value="all">Toutes</option>
+						</select>
+					</label>
+					<label class="field">
+						<span class="field__label">Classe</span>
+						<select id="class-filter">
+							<option value="all">Toutes</option>
+						</select>
+					</label>
+				</div>
+			</div>
+
+			<div id="status" class="status" aria-live="polite"></div>
+			<div id="grid" class="grid" aria-busy="true">
+				<div class="skeleton" aria-hidden="true"></div>
+				<div class="skeleton" aria-hidden="true"></div>
+				<div class="skeleton" aria-hidden="true"></div>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="wrap site-footer__inner">
+			<p>Les jeux sont publiés avec l’accord de leurs auteurs. Aucune note, aucun nom complet et aucune donnée personnelle ne sont affichés.</p>
+			<p class="site-footer__links">
+				<a href="https://art.nsi.xyz/">art.nsi.xyz</a>
+				<a href="https://login.nsi.xyz/">login.nsi.xyz</a>
+				<a href="https://nsi.xyz/">nsi.xyz</a>
+			</p>
+		</div>
+	</footer>
+
+	<noscript>
+		<p class="noscript">La galerie a besoin de JavaScript pour charger les projets publiés.</p>
+	</noscript>
+
+	<script src="app.js" defer></script>
+</body>
+</html>
