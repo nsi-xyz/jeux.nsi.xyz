@@ -1,0 +1,12 @@
+{
+  "name": "jeux-nsi-xyz",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Galerie publique des jeux et applications web des élèves de NSI",
+  "scripts": {
+    "deploy": "wrangler pages deploy site --project-name jeux-nsi-xyz --branch main"
+  },
+  "devDependencies": {
+    "wrangler": "^4.152.0"
+  }
+}
