@@ -79,6 +79,10 @@ const fmtDate = value => {
 };
 const promptLabel = n => Number(n) < FLOOR ? `moins de ${FLOOR} prompts` : `${fmtNum(n)} prompts`;
 const daysLabel = n => `${fmtNum(n)} jour${Number(n) > 1 ? 's' : ''}`;
+const statsLine = p => {
+  if (!p.metrics) return '';
+  return `${promptLabel(p.metrics.prompts)} · ${fmtNum(p.metrics.codeLines)} lignes · ${daysLabel(p.metrics.days)}`;
+};
 
 function visible() {
   const q = norm(query);
@@ -255,6 +259,7 @@ function startDraw() {
   // la vidéo démarre tout de suite, pendant le clic : le téléphone accepte alors de la lire
   dv.poster = p.poster; dv.src = p.preview; playVideo(dv, p, false); syncSoundUI();
   $('#draw-desc').textContent = p.description; $('#draw-go').href = p.url;
+  $('#draw-stats').textContent = statsLine(p);
   const others = shuffle(PROJECTS.filter((_, k) => k !== i)).map(x => x.title);
   const seq = [...others, ...shuffle(others).slice(0, 10), p.title];
   list.innerHTML = seq.map(t => `<span>${esc(t)}</span>`).join('');

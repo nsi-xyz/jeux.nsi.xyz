@@ -239,6 +239,16 @@ function main() {
     vendoriserCss(dest);
     injecterStockage(dest, project.id);
 
+    // Logo PNG attendu par Ligue 042 : le SVG du dépôt ne suffit pas à sa
+    // détection automatique (elle teste d'abord logo.png).
+    if (project.id === 'ligue-042') {
+      const logo = path.join(VENDOR_SRC, 'logos', 'ligue-042.png');
+      if (fs.existsSync(logo)) {
+        fs.mkdirSync(path.join(dest, 'assets'), { recursive: true });
+        fs.copyFileSync(logo, path.join(dest, 'assets', 'logo.png'));
+      }
+    }
+
     if (!fs.existsSync(path.join(dest, 'index.html'))) {
       errors.push(`${project.id} : index.html manquant après copie`);
       continue;

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-22T14:31:26.496Z",
+  "generatedAt": "2026-11-22T14:38:07.273Z",
   "promptFloor": 42,
   "projects": {
     "hidalgame": {
@@ -298,7 +298,7 @@
       "codeLines": 9439,
       "codeBytes": 328588,
       "codeFiles": 13,
-      "gameBytes": 333738
+      "gameBytes": 483259
     },
     "time-breaker": {
       "prompts": 127,
