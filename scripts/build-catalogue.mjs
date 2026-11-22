@@ -95,11 +95,31 @@ function enrich(project, local) {
   const citations = sourceCitations
     .filter((quote) => quote && typeof quote.text === 'string' && quote.text.trim());
 
+  // Tant que la fiche plateforme garde le titre de déclaration, on affiche le
+  // titre corrigé du manifeste. Dès que le professeur modifie le titre dans
+  // projets.nsi.xyz, le titre de la plateforme reprend la main.
+  const apiTitle = project.title || local?.title || 'Projet sans titre';
+  const declarationTitle = local?.platformTitle;
+  const keepDeclarationTitle = Boolean(declarationTitle)
+    && normalize(apiTitle) === normalize(declarationTitle);
+  const title = keepDeclarationTitle && local?.title ? local.title : apiTitle;
+  if (keepDeclarationTitle && local?.title && local.title !== apiTitle) {
+    console.log(`Titre corrigé : ${apiTitle} → ${local.title}`);
+  }
+
+  // Même logique pour le pitch générique des projets importés.
+  const rawDescription = project.description || '';
+  const genericDescription = !rawDescription.trim()
+    || /^Projet importé depuis login et GitHub\.?$/i.test(rawDescription.trim());
+  const description = genericDescription
+    ? (local?.description || rawDescription)
+    : rawDescription;
+
   return {
     id,
     platformSlug: project.slug || local?.platformSlug || null,
-    title: project.title || local?.title || 'Projet sans titre',
-    description: project.description || local?.description || '',
+    title,
+    description,
     authors: (Array.isArray(project.authors) && project.authors.length
       ? project.authors
       : (local?.authors || [])).map(capitalize),
