@@ -89,7 +89,7 @@ function enrich(project, local) {
     .toLowerCase();
   const hasLocal = fs.existsSync(localIndex(id));
   const metrics = project.metrics || metricsData.projects?.[id] || null;
-  const sourceCitations = Array.isArray(project.citations)
+  const sourceCitations = Array.isArray(project.citations) && project.citations.length
     ? project.citations
     : (citationsData.projects?.[id] || []);
   const citations = sourceCitations
