@@ -124,6 +124,8 @@ npm run deploy
 
 Le build échoue si l'export est vide, sauf avec `--allow-empty`. Le mode
 `npm run build:local` existe uniquement pour prévisualiser avant publication.
+`npm run deploy` vérifie en plus que le catalogue est en `mode: "production"` et
+vient bien de `projets.nsi.xyz` : un catalogue local est refusé.
 
 ## Métriques
 

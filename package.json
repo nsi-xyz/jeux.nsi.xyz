@@ -12,7 +12,7 @@
     "mesurer": "node scripts/mesurer-projets.mjs",
     "citations": "node scripts/proposer-citations.mjs",
     "vendoriser": "node scripts/vendoriser-jeux.mjs",
-    "deploy": "npm run build && wrangler pages deploy site --project-name jeux-nsi-xyz --branch main"
+    "deploy": "npm run build && node scripts/verifier-deploiement.mjs && wrangler pages deploy site --project-name jeux-nsi-xyz --branch main"
   },
   "devDependencies": {
     "wrangler": "^4.152.0"

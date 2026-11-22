@@ -296,8 +296,11 @@ Le déploiement est manuel :
 
 ```bash
 npm run build
+node scripts/verifier-deploiement.mjs
 npx wrangler pages deploy site --project-name jeux-nsi-xyz --branch main
 ```
+
+`npm run deploy` enchaîne les trois et refuse un catalogue `mode: "local"`.
 
 Avant de déployer :
 
