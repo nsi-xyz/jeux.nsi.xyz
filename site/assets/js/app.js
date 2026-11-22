@@ -318,6 +318,7 @@ async function load() {
     if (!r.ok) throw new Error(r.status);
     const data = await r.json();
     FLOOR = Number(data.promptFloor) || FLOOR;
+    if (data.mode === 'local') say('Prévisualisation locale — catalogue non publié');
     PROJECTS = (data.projects || []).filter(p => p && p.title && p.url);
   } catch (e) {
     grid.innerHTML = '<p class="empty">La liste des jeux n’a pas pu être chargée. Recharge la page dans un instant.</p>';
