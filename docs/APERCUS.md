@@ -88,13 +88,13 @@ jeu et repéré ses moments forts.
 
 1. Lire le code du jeu : contrôles, carte, objets, menus, conditions de victoire.
 2. Identifier 3 à 8 moments forts (interface, exploration, interaction, combat, fin).
-3. Écrire un scénario dans `scripts/apercus/<jeu>.js` (graine fixe, téléportations,
+3. Écrire un scénario dans `scripts/apercus/scenarios/<jeu>.js` (graine fixe, téléportations,
    interactions, caméra).
 4. Capturer chaque plan à la résolution native, avec le son.
 5. Assembler : fades audio de 100 ms, piste audio unique, encodage sous 20 Mo.
 6. Extraire l'affiche depuis l'écran-titre.
-7. Mettre à jour `PREVIEW_OVERRIDES` dans `scripts/build-catalogue.mjs` si le nom
-   du fichier diffère de `<id>.mp4`.
+7. Mettre à jour le champ `preview` (et `poster`) de `donnees/projets.json` si le
+   nom du fichier diffère de `<id>.mp4`.
 8. Déployer et vérifier la vidéo en ligne.
 
 ## 7. État

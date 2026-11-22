@@ -1,0 +1,22 @@
+Dépendances vendorisées
+=======================
+
+Polices (Google Fonts, sous-ensemble latin)
+-------------------------------------------
+- Geist Mono — SIL Open Font License 1.1
+- Inter — SIL Open Font License 1.1
+- Bebas Neue — SIL Open Font License 1.1
+- Press Start 2P — SIL Open Font License 1.1
+- Pixelify Sans — SIL Open Font License 1.1
+- VT323 — SIL Open Font License 1.1
+
+Les fichiers WOFF2/TTF sont servis localement pour éviter toute requête vers
+Google. Les licences complètes sont disponibles sur les pages Google Fonts
+correspondantes.
+
+three.js
+--------
+MIT License — https://threejs.org/
+Copyright © 2010-2026 three.js authors
+
+Les fichiers sont produits par `scripts/vendoriser-jeux.mjs`.

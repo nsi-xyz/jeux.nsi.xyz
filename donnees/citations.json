@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "note": "Citations relues par le professeur. Une citation par jeu, sans nom complet ni lien personnel.",
+  "projects": {
+    "hidalgame": [
+      {
+        "text": "on fait pas le minimum, 3 jours ou pas on va pas faire le minimum, on va faire un vrai beau truc enft d'accord ?",
+        "date": "2026-10-30"
+      }
+    ],
+    "forteresse": [
+      {
+        "text": "je peux pas lancer cette erreure s affiche regle se probleme s il te plait",
+        "date": "2026-10-21"
+      }
+    ],
+    "speed-run": [
+      {
+        "text": "j'ai remarqué un bug, quand on percute une voiture à pleine vitesse, notre voiture reste collé à l'autre",
+        "date": "2026-11-01"
+      }
+    ],
+    "le-dedale": [
+      {
+        "text": "j'ai finis ca met ca",
+        "date": "2026-10-31"
+      }
+    ],
+    "secteur-6": [
+      {
+        "text": "Fais moi l'équilibrage stp",
+        "date": "2026-10-27"
+      }
+    ],
+    "legende-9": [
+      {
+        "text": "fais en sorte que gagner le ballon d'or soit vraiment complique, et gagner des trophées collectifs egalement",
+        "date": "2026-11-01"
+      }
+    ],
+    "derniere-ligne": [
+      {
+        "text": "change la cinématique pour afficher une personne qui marche dans la rue et qui trébuche puis atterit dans les backroom. C'est libre de droits les backrooms ?",
+        "date": "2026-10-27"
+      }
+    ],
+    "pax-francia": [
+      {
+        "text": "Est ce que tu peux m'améliorer ça un peu plus intelligemment que Muse Spark ?",
+        "date": "2026-10-14"
+      }
+    ],
+    "ligue-042": [
+      {
+        "text": "je ne dois pas créé un nouveau dossier pour commencer le projet ?",
+        "date": "2026-10-17"
+      }
+    ],
+    "time-breaker": [
+      {
+        "text": "Vas-y ! Mets moi un PNJ qui fume !",
+        "date": "2026-10-20"
+      }
+    ],
+    "da-nang-65": [
+      {
+        "text": "pourquoi la touche q ne marche pas pour aller à gauche et c'est la touche a à la place ?",
+        "date": "2026-10-20"
+      }
+    ],
+    "world-war-like-1": [
+      {
+        "text": "Il y a un bug car quand je vide complètement le chargeur, je ne vois pas l'animation, répare moi ça",
+        "date": "2026-10-27"
+      }
+    ],
+    "arene-tactique": [
+      {
+        "text": "Mais là a fait un gros rectangle pas un serpent et il est trop proche du stand de tir.",
+        "date": "2026-10-26"
+      }
+    ],
+    "eclats-aurore": [
+      {
+        "text": "quand le prof va lire les prompts que j'ai fait il va devoirs ouvrir tout les fichier un par un ?",
+        "date": "2026-10-16"
+      }
+    ],
+    "tout-sauf": [
+      {
+        "text": "TU AS MIS UN MODE INFINI ?",
+        "date": "2026-11-01"
+      }
+    ],
+    "clairieres-perdues": [
+      {
+        "text": "tout est trop plat, surtout les zones de montagnes, on a l'impression de marcher sur une étendu gris",
+        "date": "2026-10-23"
+      }
+    ],
+    "chasse-diamants": [
+      {
+        "text": "la tete du bonhomme ne touce pas son corps",
+        "date": "2026-11-01"
+      }
+    ],
+    "aetherclash": [
+      {
+        "text": "Crée un jeu vidéo en ligne inspiré de Clash Royale, avec des graphismes 3D, des personnages originaux, des arènes et des combats en temps réel.",
+        "date": "2026-10-27"
+      }
+    ],
+    "nectar-rush": [
+      {
+        "text": "j'ai rien à rendre ducoup, mon prof le verra sur le dossier ?",
+        "date": "2026-10-22"
+      }
+    ],
+    "crimson-keep": [
+      {
+        "text": "je viens ce cloner, problème ù ?",
+        "date": "2026-10-13"
+      }
+    ],
+    "dernier-rempart": [
+      {
+        "text": "tu peux poster le projet sur internet en tant que site ?",
+        "date": "2026-10-27"
+      }
+    ],
+    "arene-neon": [
+      {
+        "text": "fais des sprites à côté de chaque bonus quon peut avoir après les manches stp",
+        "date": "2026-10-27"
+      }
+    ]
+  }
+}

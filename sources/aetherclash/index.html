@@ -10890,19 +10890,10 @@ a { color: inherit; text-decoration: none; }
     if (callbacks.onError) callbacks.onError(message);
   }
 
+  // Le relais applicatif n'est pas hébergé sur jeux.nsi.xyz : on utilise
+  // directement PeerJS (multijoueur pair-à-pair), sans dépendre d'un Worker.
   async function relayAvailable() {
-    if (typeof fetch !== 'function' || !/^https?:$/.test(location.protocol)) return false;
-    try {
-      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      const timer = ctrl ? setTimeout(() => ctrl.abort(), 1400) : null;
-      const res = await fetch('/api/health', { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined });
-      if (timer) clearTimeout(timer);
-      if (!res.ok) return false;
-      const data = await res.json();
-      return !!(data && data.game === 'Aetherclash');
-    } catch (e) {
-      return false;
-    }
+    return false;
   }
 
   /* ------------------------------ relais local ---------------------------- */

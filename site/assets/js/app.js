@@ -6,8 +6,8 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const ARROW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>';
 
-// La liste des jeux est dans data/jeux.json (mêmes champs que l'API projets.nsi.xyz,
-// plus preview/poster pour l'aperçu vidéo et depot pour le dépôt d'origine).
+// La liste des jeux est dans catalogue.json, généré depuis l'API
+// projets.nsi.xyz et enrichi localement (aperçu, métriques, citations).
 let PROJECTS = [];
 
 /* ---------- son des aperçus ---------- */
@@ -60,10 +60,25 @@ function sprite(title) {
 }
 
 const grid = $('#grid'), toastEl = $('#toast');
-let query = '', toastT;
+let query = '', toastT, FLOOR = 42;
 const say = m => { toastEl.textContent = m; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 2400); };
 const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
 const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const num = new Intl.NumberFormat('fr-FR');
+const shortDate = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short' });
+const fmtNum = n => Number.isFinite(Number(n)) ? num.format(Number(n)) : '—';
+const fmtBytes = n => {
+  const value = Number(n);
+  if (!Number.isFinite(value) || value <= 0) return '—';
+  return value >= 1e6 ? `${(value / 1e6).toFixed(1).replace('.', ',')} Mo` : `${Math.round(value / 1e3)} ko`;
+};
+const fmtDate = value => {
+  if (!value) return '—';
+  const date = new Date(`${value}T12:00:00`);
+  return Number.isNaN(date.getTime()) ? value : shortDate.format(date);
+};
+const promptLabel = n => Number(n) < FLOOR ? `moins de ${FLOOR} prompts` : `${fmtNum(n)} prompts`;
+const daysLabel = n => `${fmtNum(n)} jour${Number(n) > 1 ? 's' : ''}`;
 
 function visible() {
   const q = norm(query);
@@ -85,9 +100,14 @@ function render() {
       ? `<button class="card__cover card__cover--vid" type="button" aria-label="Agrandir l’aperçu de ${esc(p.title)}"><video muted loop playsinline preload="none" tabindex="-1" poster="${esc(p.poster)}" src="${esc(p.preview)}"></video><span class="card__badge" aria-hidden="true"><b>▶</b>Aperçu${p.son ? `<i class="card__spk">${SPK_ON}</i>` : ''}</span><i class="card__bar" aria-hidden="true"></i></button>`
       : `<div class="card__cover">${sprite(p.title)}</div>`;
     const meta = [Array.isArray(p.authors) ? p.authors.join(', ') : '', p.classCode, p.year].filter(Boolean).join(' · ');
+    const stats = [];
+    if (p.metrics) {
+      stats.push(`<span><b>${esc(promptLabel(p.metrics.prompts))}</b></span>`);
+      stats.push(`<span><b>${fmtNum(p.metrics.codeLines)}</b> lignes</span>`);
+    }
     return `<article class="card rv" data-i="${i}" style="--d:${Math.min(k, 8) + 2}"><div class="card__in">${cover}
-      <div class="card__body"><h3 class="card__title"><span>${esc(p.title)}</span></h3><p class="card__desc">${esc(p.description)}</p>${meta ? `<p class="card__meta">${esc(meta)}</p>` : ''}</div>
-      <div class="card__act"><a class="btn btn--main btn--sm" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer"><span class="btn__bg"></span>Jouer<span class="sr"> à ${esc(p.title)}</span><span class="btn__ic" aria-hidden="true">${ARROW}${ARROW}</span></a><span class="card__host">${esc(host(p.url))}</span></div></div></article>`;
+      <div class="card__body"><h3 class="card__title"><span>${esc(p.title)}</span></h3><p class="card__desc">${esc(p.description)}</p>${stats.length ? `<p class="card__stats">${stats.join('<span class="card__dot" aria-hidden="true">·</span>')}</p>` : ''}${meta ? `<p class="card__meta">${esc(meta)}</p>` : ''}</div>
+      <div class="card__act"><a class="btn btn--main btn--sm" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer"><span class="btn__bg"></span>Jouer<span class="sr"> à ${esc(p.title)}</span><span class="btn__ic" aria-hidden="true">${ARROW}${ARROW}</span></a><span class="card__host">${esc(p.local ? 'jeux.nsi.xyz' : host(p.url))}</span></div></div></article>`;
   }).join('');
 }
 
@@ -174,11 +194,41 @@ function closeModal(m, back = true) {
   if (back && lastFocus) lastFocus.focus({ preventScroll: true });
 }
 $$('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-close]')) closeModal(m); }));
-addEventListener('keydown', e => { if (e.key === 'Escape') $$('.modal').forEach(m => closeModal(m)); });
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') { $$('.modal').forEach(m => closeModal(m)); return; }
+  if (e.key !== 'Tab') return;
+  const modal = $('.modal.on');
+  if (!modal) return;
+  const focusable = $$('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])', modal)
+    .filter(el => el.offsetParent !== null);
+  if (!focusable.length) return;
+  const first = focusable[0], last = focusable[focusable.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
 
 // aperçu en grand : un appui suffit, donc la lecture marche aussi sur téléphone
 const viewer = $('#viewer'), vv = $('#viewer-video');
 let viewing = null;
+function viewerStats(p) {
+  const box = $('#viewer-stats'), journal = $('#viewer-journal'), quotes = $('#viewer-quotes');
+  const rows = [];
+  if (p.metrics) {
+    rows.push(['Prompts', promptLabel(p.metrics.prompts)]);
+    rows.push(['Jours de travail', daysLabel(p.metrics.days)]);
+    if (p.metrics.first && p.metrics.last) rows.push(['Période', `${fmtDate(p.metrics.first)} → ${fmtDate(p.metrics.last)}`]);
+    rows.push(['Lignes de code', fmtNum(p.metrics.codeLines)]);
+    rows.push(['Poids du code', fmtBytes(p.metrics.codeBytes)]);
+    rows.push(['Poids du jeu', fmtBytes(p.metrics.gameBytes)]);
+  }
+  box.innerHTML = rows.map(([label, value]) => `<div class="viewer__stat"><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('');
+  box.hidden = !rows.length;
+
+  const list = Array.isArray(p.citations) ? p.citations.filter(q => q && q.text) : [];
+  journal.hidden = !list.length;
+  quotes.innerHTML = list.map(q => `<blockquote class="viewer__quote"><p>« ${esc(q.text)} »</p>${q.date ? `<cite>Journal, ${esc(fmtDate(q.date))}</cite>` : ''}</blockquote>`).join('');
+  $('#viewer-more').hidden = !rows.length && !list.length;
+}
 function openViewer(p) {
   hideBubble(true); cool();
   viewing = p; syncSoundUI();
@@ -187,6 +237,7 @@ function openViewer(p) {
   const meta = [Array.isArray(p.authors) ? p.authors.join(', ') : '', p.classCode, p.year].filter(Boolean).join(' · ');
   $('#viewer-meta').textContent = meta;
   $('#viewer-go').href = p.url;
+  viewerStats(p);
   openModal(viewer);
 }
 grid.addEventListener('click', e => { const c = e.target.closest('.card__cover--vid'); if (c) openViewer(PROJECTS[+c.closest('.card').dataset.i]); });
@@ -260,7 +311,9 @@ async function load() {
   try {
     const r = await fetch('catalogue.json', { cache: 'no-cache' });
     if (!r.ok) throw new Error(r.status);
-    PROJECTS = (await r.json()).projects.filter(p => p && p.title && p.url);
+    const data = await r.json();
+    FLOOR = Number(data.promptFloor) || FLOOR;
+    PROJECTS = (data.projects || []).filter(p => p && p.title && p.url);
   } catch (e) {
     grid.innerHTML = '<p class="empty">La liste des jeux n’a pas pu être chargée. Recharge la page dans un instant.</p>';
     return;

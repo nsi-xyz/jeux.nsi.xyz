@@ -1,0 +1,24 @@
+/* Polices auto-hébergées — sous-ensemble latin — licence SIL OFL */
+@font-face {
+  font-family: 'Pixelify Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('files/pixelify-sans-400-700-63df77cc47.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Press Start 2P';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('files/press-start-2p-400-87ab8daaa6.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'VT323';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('files/vt323-400-4f33d638cb.woff2') format('woff2');
+}

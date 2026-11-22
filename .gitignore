@@ -6,10 +6,7 @@ node_modules/
 sources/depots/
 sources/prototype/
 sources/associations.json
-
-# Anciens chemins (avant réorganisation)
-depots/
-github/
+sources/citations-proposees.json
 
 # Instances des jeux assemblées au build (générées depuis sources/depots/)
 site/jeux/

@@ -4,10 +4,10 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
 
 /
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://projets.nsi.xyz; font-src 'self'
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self'
 
 /index.html
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://projets.nsi.xyz; font-src 'self'
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self'
 
 /assets/css/style.css
   Cache-Control: public, max-age=3600
@@ -29,6 +29,9 @@
 /jeux/*
   Cache-Control: public, max-age=3600
   Content-Security-Policy: default-src 'self' data: blob: https:; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src 'self' https:; media-src 'self' data: blob: https:; worker-src 'self' blob:
+
+/jeux/_vendor/*
+  Cache-Control: public, max-age=31536000, immutable
 
 /media/apercus/*
   Cache-Control: public, max-age=86400

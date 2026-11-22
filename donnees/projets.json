@@ -1,0 +1,397 @@
+{
+  "version": 1,
+  "promptFloor": 42,
+  "projects": [
+    {
+      "id": "hidalgame",
+      "platformSlug": "hidal-game-89ewme",
+      "platformTitle": "Hidal’Game",
+      "title": "Hidal’Game",
+      "description": "Gestion de métro dans un Paris en 3D isométrique : six ans pour tracer des lignes, acheter des rames et rester populaire jusqu’aux élections.",
+      "authors": [
+        "Ethan"
+      ],
+      "classCode": "0NSI-2026",
+      "year": "2026-2027",
+      "type": "jeu",
+      "preview": "media/apercus/hidalgame-42s.mp4",
+      "poster": "media/apercus/hidalgame-42s.jpg",
+      "son": false,
+      "order": 0
+    },
+    {
+      "id": "forteresse",
+      "platformSlug": "forteresse-ab85hf",
+      "platformTitle": "Forteresse",
+      "title": "Forteresse",
+      "description": "FPS de survie mêlant carabine, grimoire et mouvement : traverse la citadelle et affronte le Grand Archiviste.",
+      "authors": [
+        "Mathias"
+      ],
+      "classCode": "0NSI-2026",
+      "year": "2026-2027",
+      "type": "jeu",
+      "preview": "media/apercus/forteresse-42s.mp4",
+      "poster": "media/apercus/forteresse-42s.jpg",
+      "son": true,
+      "order": 1
+    },
+    {
+      "id": "speed-run",
+      "platformSlug": "speed-run-7wvr8q",
+      "platformTitle": "SPEED RUN",
+      "title": "Speed Run",
+      "description": "Course en 3D sur une autoroute infinie : double la circulation sans lever le pied.",
+      "authors": [
+        "Alix"
+      ],
+      "classCode": "0NSI-2026",
+      "year": "2026-2027",
+      "type": "jeu",
+      "preview": "media/apercus/speed-run-21s.mp4",
+      "poster": "media/apercus/speed-run-21s.jpg",
+      "son": true,
+      "order": 2
+    },
+    {
+      "id": "le-dedale",
+      "platformSlug": "le-dedale-sk86ju",
+      "platformTitle": "Le Dédale",
+      "title": "Le Dédale",
+      "description": "Une station de recherche sous-marine abandonnée. Quelque chose marche encore dans ses couloirs : trouve la sortie.",
+      "authors": [
+        "Elyes"
+      ],
+      "classCode": "0NSI-2026",
+      "year": "2026-2027",
+      "type": "jeu",
+      "preview": "media/apercus/le-dedale-42s-v3.mp4",
+      "poster": "media/apercus/le-dedale-42s-v3.jpg",
+      "son": true,
+      "order": 3
+    },
+    {
+      "id": "secteur-6",
+      "platformSlug": "secteur-6-k26pys",
+      "platformTitle": "SECTEUR 6",
+      "title": "Secteur 6",
+      "description": "Hero shooter 6 contre 6 de quartier : trois modes, neuf cartes, des personnages originaux.",
+      "authors": [
+        "Joann"
+      ],
+      "classCode": "0NSI-2026",
+      "year": "2026-2027",
+      "type": "jeu",
+      "preview": "media/apercus/secteur6-42s.mp4",
+      "poster": "media/apercus/secteur6-42s.jpg",
+      "son": true,
+      "order": 4
+    },
+    {
+      "id": "legende-9",
+      "platformSlug": "legende-9-jsp9sj",
+      "platformTitle": "LÉGENDE 9",
+      "title": "Légende 9",
+      "description": "Simulateur de carrière de footballeur : des choix, des conséquences et des trophées, une saison à la fois.",
+      "authors": [
+        "Jad"
+      ],
+      "classCode": "0NSI-2026",
+      "year": "2026-2027",
+      "type": "jeu",
+      "preview": "media/apercus/legende9-42s.mp4",
+      "poster": "media/apercus/legende9-42s.jpg",
+      "son": false,
+      "order": 5
+    },
+    {
+      "id": "derniere-ligne",
+      "platformSlug": "derniere-ligne-8r9reu",
+      "platformTitle": "DERNIÈRE LIGNE",
+      "title": "Dernière Ligne",
+      "description": "FPS par vagues : défends la tour, ravitaille-toi et tiens la ligne jusqu’à l’arrivée de l’hélicoptère.",
+      "authors": [
+        "Karim"
+      ],
+      "classCode": "0NSI-2026",
+      "year": "2026-2027",
+      "type": "jeu",
+      "preview": "media/apercus/derniere-ligne-42s.mp4",
+      "poster": "media/apercus/derniere-ligne-42s.jpg",
+      "son": true,
+      "order": 6
+    },
+    {
+      "id": "pax-francia",
+      "platformSlug": "pax-francia-2026-kdpg5a",
+      "platformTitle": "PAX FRANCIA — 2026",
+      "title": "Pax Francia — 2026",
+      "description": "Grande stratégie géopolitique sur carte : tu diriges la France à partir de 2026, conseillé par ORBIS.",
+      "authors": [
+        "Antoine"
+      ],
+      "classCode": "0NSI-2026",
+      "year": "2026-2027",
+      "type": "jeu",
+      "preview": "media/apercus/pax-francia-42s.mp4",
+      "poster": "media/apercus/pax-francia-42s.jpg",
+      "son": false,
+      "order": 7
+    },
+    {
+      "id": "ligue-042",
+      "platformSlug": "ligue-042-basketball-challenge-hyw9wa",
+      "platformTitle": "LIGUE 042 — Basketball Challenge",
+      "title": "Ligue 042",
+      "description": "Basketball Challenge : concours à 3 points, double pas, dunk… sept épreuves à jouer seul ou à plusieurs.",
+      "authors": [
+        "Arthur"
+      ],
+      "classCode": "0NSI-2026",
+      "year": "2026-2027",
+      "type": "jeu",
+      "preview": "media/apercus/ligue042-42s.mp4",
+      "poster": "media/apercus/ligue042-42s.jpg",
+      "son": false,
+      "order": 8
+    },
+    {
+      "id": "time-breaker",
+      "platformSlug": "time-breaker-2umhnn",
+      "platformTitle": "Time Breaker",
+      "title": "Time Breaker",
+      "description": "Aventure temporelle en 3D : dix niveaux absurdes, de la préhistoire au Terminal.",
+      "authors": [
+        "Aurélien"
+      ],
+      "classCode": "0NSI-2026",
+      "year": "2026-2027",
+      "type": "jeu",
+      "preview": "media/apercus/time-breaker-42s.mp4",
+      "poster": "media/apercus/time-breaker-42s.jpg",
+      "son": true,
+      "order": 9
+    },
+    {
+      "id": "da-nang-65",
+      "platformSlug": "da-nang-65-cj6yv3",
+      "platformTitle": "Da Nang 65'",
+      "title": "Da Nang 65’",
+      "description": "Vietnam, 1965 : tiens la position, appelle l’appui aérien et protège l’hélicoptère dans un jeu d’action vu du dessus.",
+      "authors": [
+        "Léon"
+      ],
+      "classCode": "0NSI-2026",
+      "year": "2026-2027",
+      "type": "jeu",
+      "preview": "media/apercus/danang65-42s.mp4",
+      "poster": "media/apercus/danang65-42s.jpg",
+      "son": true,
+      "order": 10
+    },
+    {
+      "id": "world-war-like-1",
+      "platformSlug": "world-war-like-1-7vbwwf",
+      "platformTitle": "World War Like 1",
+      "title": "World War Like 1",
+      "description": "FPS low-poly dans le no man’s land de la Première Guerre mondiale, avec une campagne narrative en cinq chapitres.",
+      "authors": [
+        "Gaspard"
+      ],
+      "classCode": "0NSI-2026",
+      "year": "2026-2027",
+      "type": "jeu",
+      "preview": "media/apercus/worldwarlike1-42s.mp4",
+      "poster": "media/apercus/worldwarlike1-42s.jpg",
+      "son": true,
+      "order": 11
+    },
+    {
+      "id": "arene-tactique",
+      "platformSlug": "arene-tactique-fps-pvp-avec-fusion-d-ames-qrr9tw",
+      "platformTitle": "Arene tactique - FPS PvP avec fusion d'ames",
+      "title": "Arène tactique",
+      "description": "FPS en arène : trois classes, combats, capture de zone et fusion d’âmes.",
+      "authors": [
+        "Robin"
+      ],
+      "classCode": "0NSI-2026",
+      "year": "2026-2027",
+      "type": "jeu",
+      "preview": "media/apercus/arene-tactique-42s.mp4",
+      "poster": "media/apercus/arene-tactique-42s.jpg",
+      "son": false,
+      "order": 12
+    },
+    {
+      "id": "eclats-aurore",
+      "platformSlug": "tousaint-8mkpfh",
+      "platformTitle": "Tousaint",
+      "title": "Les Éclats d’Aurore",
+      "description": "Un petit monde ouvert en 3D à explorer : les Terres du Matin.",
+      "authors": [
+        "Iwan"
+      ],
+      "classCode": "0NSI-2026",
+      "year": "2026-2027",
+      "type": "jeu",
+      "preview": "media/apercus/eclats-aurore-42s.mp4",
+      "poster": "media/apercus/eclats-aurore-42s.jpg",
+      "son": false,
+      "order": 13
+    },
+    {
+      "id": "tout-sauf",
+      "platformSlug": "tout-sauf-kztg3p",
+      "platformTitle": "TOUT SAUF",
+      "title": "Tout Sauf",
+      "description": "Quatre jeux de réflexe autour d’une idée : une direction est indiquée, et il faut parfois faire tout sauf elle.",
+      "authors": [
+        "Rodérik"
+      ],
+      "classCode": "0NSI-2026",
+      "year": "2026-2027",
+      "type": "jeu",
+      "preview": "media/apercus/tout-sauf-21s-v2.mp4",
+      "poster": "media/apercus/tout-sauf-21s-v2.jpg",
+      "son": false,
+      "order": 14
+    },
+    {
+      "id": "clairieres-perdues",
+      "platformSlug": "les-clairieres-perdues-awxrmm",
+      "platformTitle": "Les Clairières perdues",
+      "title": "Les Clairières perdues",
+      "description": "Aventure en vue du dessus entre clairières, donjons et souterrains, écrite sans aucun moteur.",
+      "authors": [
+        "Riyad"
+      ],
+      "classCode": "0NSI-2026",
+      "year": "2026-2027",
+      "type": "jeu",
+      "preview": "media/apercus/clairieres-perdues-21s.mp4",
+      "poster": "media/apercus/clairieres-perdues-21s.jpg",
+      "son": false,
+      "order": 15
+    },
+    {
+      "id": "chasse-diamants",
+      "platformSlug": "la-chasse-aux-diamants-f3bpak",
+      "platformTitle": "La Chasse aux diamants",
+      "title": "La Chasse aux diamants",
+      "description": "Plateforme 3D à la première personne : ramasse les 12 pièces de la caverne et ouvre le coffre avant la fin du temps.",
+      "authors": [
+        "Léa"
+      ],
+      "classCode": "0NSI-2026",
+      "year": "2026-2027",
+      "type": "jeu",
+      "preview": "media/apercus/chasse-diamants-42s.mp4",
+      "poster": "media/apercus/chasse-diamants-42s.jpg",
+      "son": true,
+      "order": 16
+    },
+    {
+      "id": "wildlife-attack",
+      "platformSlug": "wildlife-attack-mygvc7",
+      "platformTitle": "Wildlife Attack",
+      "title": "Wildlife Attack",
+      "description": "Jeu de plateau tactique : deux camps de sept animaux s’affrontent sur une grille 8 × 8.",
+      "authors": [
+        "Eva"
+      ],
+      "classCode": "0NSI-2026",
+      "year": "2026-2027",
+      "type": "jeu",
+      "preview": "media/apercus/wildlife-attack-21s.mp4",
+      "poster": "media/apercus/wildlife-attack-21s.jpg",
+      "son": false,
+      "order": 17
+    },
+    {
+      "id": "aetherclash",
+      "platformSlug": "aetherclash-les-fractures-d-astrael-efqdrt",
+      "platformTitle": "Aetherclash — Les Fractures d'Astrael",
+      "title": "Aetherclash",
+      "description": "Les Fractures d’Astrael : commande des champions nés de la Faille et brise les tours adverses.",
+      "authors": [
+        "Manon"
+      ],
+      "classCode": "0NSI-2026",
+      "year": "2026-2027",
+      "type": "jeu",
+      "preview": "media/apercus/aetherclash-21s.mp4",
+      "poster": "media/apercus/aetherclash-21s.jpg",
+      "son": false,
+      "order": 18
+    },
+    {
+      "id": "nectar-rush",
+      "platformSlug": "nectar-rush-cphyqk",
+      "platformTitle": "Nectar Rush",
+      "title": "Nectar Rush",
+      "description": "Labyrinthe d’arcade : ramasse tout le nectar et sème les ennemis.",
+      "authors": [
+        "Paola"
+      ],
+      "classCode": "0NSI-2026",
+      "year": "2026-2027",
+      "type": "jeu",
+      "preview": "media/apercus/nectar-rush-21s.mp4",
+      "poster": "media/apercus/nectar-rush-21s.jpg",
+      "son": true,
+      "order": 19
+    },
+    {
+      "id": "crimson-keep",
+      "platformSlug": "crimson-keep-zut55p",
+      "platformTitle": "Crimson Keep",
+      "title": "Crimson Keep",
+      "description": "Roguelike en tour par tour : trois héros, quinze combats, trois boss et une seule vie.",
+      "authors": [
+        "Matthias"
+      ],
+      "classCode": "0NSI-2026",
+      "year": "2026-2027",
+      "type": "jeu",
+      "preview": "media/apercus/crimson-keep-42s.mp4",
+      "poster": "media/apercus/crimson-keep-42s.jpg",
+      "son": true,
+      "order": 20
+    },
+    {
+      "id": "dernier-rempart",
+      "platformSlug": "le-dernier-rempart-qbdmsw",
+      "platformTitle": "Le Dernier Rempart",
+      "title": "Le Dernier Rempart",
+      "description": "Survie et défense médiévale en 3D : protège la porte du château contre les hordes.",
+      "authors": [
+        "Vadime"
+      ],
+      "classCode": "0NSI-2026",
+      "year": "2026-2027",
+      "type": "jeu",
+      "preview": "media/apercus/dernier-rempart-21s.mp4",
+      "poster": "media/apercus/dernier-rempart-21s.jpg",
+      "son": true,
+      "order": 21
+    },
+    {
+      "id": "arene-neon",
+      "platformSlug": "arene-neon-hnpc7n",
+      "platformTitle": "Arène Néon",
+      "title": "Arène Néon",
+      "description": "Jeu d’action 2D cyberpunk vu de profil : Histoire, Survie et Boss Rush.",
+      "authors": [
+        "Noah"
+      ],
+      "classCode": "0NSI-2026",
+      "year": "2026-2027",
+      "type": "jeu",
+      "preview": "media/apercus/arene-neon-42s.mp4",
+      "poster": "media/apercus/arene-neon-42s.jpg",
+      "son": true,
+      "order": 22
+    }
+  ]
+}

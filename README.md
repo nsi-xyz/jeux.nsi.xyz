@@ -6,118 +6,181 @@ première.
 
 - Site **statique** : HTML, CSS et JavaScript natifs, sans framework.
 - Hébergement : **Cloudflare Pages**, projet `jeux-nsi-xyz`, domaine `jeux.nsi.xyz`.
-- Contenu **piloté depuis [`projets.nsi.xyz`](https://projets.nsi.xyz)** :
-  les fiches sont publiées une par une depuis `/admin/publications`.
-- Chaque jeu est **hébergé localement** sous `/jeux/<id>/` pour éviter les liens
-  cassés ; les aperçus vidéo sont dans `media/apercus/`.
+- **Liste pilotée depuis [`projets.nsi.xyz`](https://projets.nsi.xyz)** : seuls les
+  projets publiés depuis `/enseignant/galerie/jeux` apparaissent.
+- Chaque jeu est **hébergé localement** sous `/jeux/<id>/` : il ne dépend ni du
+  déploiement de l'élève, ni d'un Worker Cloudflare.
+- **Métriques de fabrication** (prompts non triviaux, jours, lignes de code, poids)
+  et **citations de journal** relues par le professeur.
 
 ## État actuel
 
-- Les **23 dépôts élèves** sont clonés dans `depots/` (ignoré par Git).
-- Les **23 instances** sont assemblées dans `site/jeux/` et déployées sur
-  `https://jeux.nsi.xyz/jeux/<id>/`.
-- Le design « Pastel » est en production ; les polices Sora et Plus Jakarta Sans
-  sont auto-hébergées.
-- L'API renvoie **0 projet publié** : la galerie affiche « La galerie se prépare »
-  tant que le professeur n'a pas publié les fiches depuis `projets.nsi.xyz`.
-- Aetherclash est un **jeu complet mono-fichier** (interface, collection, moteur de
-  combat temps réel contre l'IA), conservé dans `data/aetherclash.html`.
+- **23 dépôts** élèves clonés dans `sources/depots/` (ignoré par Git).
+- **23 instances** assemblées dans `site/jeux/` (environ 65 Mo).
+- **23 aperçus** de 21 s ou 42 s dans `site/media/apercus/` (environ 265 Mo).
+- L'API `projets.nsi.xyz` renvoie **0 projet publié** : la galerie affiche « La
+  galerie se prépare » tant que les fiches ne sont pas publiées.
+- Pour travailler avant publication : `npm run build:local` (ne pas déployer).
+
+## Architecture
+
+```
+projets.nsi.xyz (publication explicite)
+        │  GET /api/public/projects?target=jeux
+        ▼
+scripts/build-catalogue.mjs
+  ├─ récupère les projets publiés
+  ├─ associe chaque projet à son instance locale (donnees/projets.json)
+  ├─ ajoute les métriques (donnees/metriques.json)
+  ├─ ajoute les citations (donnees/citations.json)
+  └─ écrit site/catalogue.json
+        │
+scripts/assembler-jeux.mjs
+  ├─ copie sources/depots/<dépôt> ou sources/aetherclash/
+  ├─ vendorise Google Fonts et three.js
+  ├─ isole localStorage/sessionStorage par jeu
+  └─ écrit site/jeux/<id>/
+        │
+        ▼
+site/ → Cloudflare Pages
+```
+
+Aucun appel réseau n'est fait par la galerie au chargement : elle lit uniquement
+`catalogue.json`, les polices locales et les médias locaux.
 
 ## Structure
 
 | Chemin | Rôle |
 |---|---|
-| `site/index.html` | Galerie publique (design Pastel) |
-| `site/assets/css/style.css` | Styles de la galerie |
-| `site/assets/js/app.js` | Cartes, survol vidéo, modale, tirage au sort, son |
-| `site/assets/fonts/` | Sora + Plus Jakarta Sans (WOFF2, auto-hébergées) |
-| `site/catalogue.json` | Catalogue généré depuis l'API (production) |
-| `site/media/apercus/` | Aperçus vidéo MP4 + affiches JPG |
-| `site/jeux/<id>/` | Instances des jeux (générées, ignorées par Git) |
-| `site/_headers` | CSP stricte galerie + CSP permissive `/jeux/*` |
-| `site/robots.txt`, `site/sitemap.xml` | Indexation |
-| `scripts/heberger-jeux.mjs` | Assemble les jeux depuis `depots/` |
+| `donnees/projets.json` | Index local : id, slug plateforme, titre, prénom, aperçu, `son` |
+| `donnees/metriques.json` | Métriques agrégées, générées par `scripts/mesurer-projets.mjs` |
+| `donnees/citations.json` | Citations de journal relues, publiées dans la modale |
+| `sources/depots/` | 23 dépôts privés (ignoré par Git) |
+| `sources/prototype/` | Prototype Pastel de l'élève (ignoré par Git) |
+| `sources/aetherclash/` | Jeu complet mono-fichier (versionné) |
+| `sources/associations.json` | id → dépôt, et périmètre des métriques (ignoré) |
+| `scripts/assembler-jeux.mjs` | Assemble `site/jeux/<id>/` |
 | `scripts/build-catalogue.mjs` | Génère `site/catalogue.json` depuis l'API |
-| `depots/` | Dépôts privés des élèves (ignoré par Git) |
-| `github/` | Prototype Pastel, clone privé (ignoré par Git) |
-| `data/aetherclash.html` | Jeu Aetherclash complet (mono-fichier, CSS inline) |
+| `scripts/mesurer-projets.mjs` | Calcule `donnees/metriques.json` |
+| `scripts/proposer-citations.mjs` | Propose des citations dans `sources/` |
+| `scripts/vendoriser-jeux.mjs` | Télécharge polices et three.js dans `vendor/jeux/` |
+| `vendor/jeux/` | Dépendances vendorisées, copiées dans `site/jeux/_vendor/` |
+| `scripts/apercus/` | Scénarios et outillage de capture vidéo |
+| `site/` | Racine déployée (front, catalogue, médias, jeux) |
+| `docs/APERCUS.md` | Charte des aperçus vidéo |
 
-## Développement local
+## Commandes
 
 ```bash
-# 1. Récupérer les dépôts élèves (une fois)
-gh repo list nsi-xyz-projets --limit 100 --json name --jq '.[].name' \
-  | grep '^projet-' | xargs -P 4 -I{} gh repo clone nsi-xyz-projets/{} depots/{} -- --depth 1
+# Dépendances de déploiement
+npm install
 
-# 2. Construire les trois jeux qui ont une étape de build
-cd depots/projet-32HE-29AB-85HF && npm ci && npm run build && cd ../..
-cd depots/projet-PPCD-E9F3-BPAK && npm ci && npm run build && cd ../..
-cd depots/projet-KZAW-5J8M-KPFH && node scripts/build-site.js && cd ../..
+# (Re)télécharger les dépendances vendorisées (polices, three.js)
+npm run vendoriser
 
-# 3. Assembler les instances
-node scripts/heberger-jeux.mjs
+# Assembler les 23 instances depuis sources/depots/
+npm run build:jeux
 
-# 4. Générer le catalogue
-node scripts/build-catalogue.mjs          # production (API)
-node scripts/build-catalogue.mjs --demo   # démo : 23 jeux du prototype, NE PAS DÉPLOYER
+# Mesurer les projets (nécessite les dépôts et journaux privés)
+npm run mesurer
 
-# 5. Servir
+# Proposer des citations (fichier privé sources/citations-proposees.json)
+npm run citations
+
+# Prévisualiser la galerie avec les 23 jeux, avant publication
+npm run build:local
+
+# Construire la galerie de production depuis l'API
+npm run build
+
+# Servir localement
 python3 -m http.server 8000 --directory site
 # http://localhost:8000
+
+# Déployer (après vérification de site/catalogue.json)
+npm run deploy
 ```
 
-## Aperçus vidéo
-
-Charte complète : [`docs/APERCUS.md`](docs/APERCUS.md).
-
-- résolution **native**, 1080p maximum, jamais d'upscale au-delà du natif ;
-- **42 s** pour un gameplay riche, **21 s** pour un gameplay limité ou répétitif ;
-- **qualité optimale sous 20 Mo** par vidéo ;
-- première image : écran-titre ou interface avec le nom du jeu ;
-- scènes variées, interactions, zooms, interface ; son du jeu conservé ;
-- rythme humain : 0,6 à 1,2 s entre une consigne et l'action, jamais un niveau
-  terminé en quelques secondes.
-
-Les aperçus sont produits à partir du code des jeux, servis en local et pilotés par
-Playwright. L'outillage du prototype est dans `github/outils/apercus/` :
+Trois jeux ont une étape de build avant l'assemblage :
 
 ```bash
-cd github/outils/apercus
-GL=0 MODE=shot FRAMES=450 PRE=70 SOUND=1 \
-  STEPS='f40;t:NSI;f6;m:477,372;f10;auto' \
-  node capture.js nectar-rush /chemin/absolu/depots/projet-TE5T-9NCP-HYQK /tmp/captures
+cd sources/depots/projet-32HE-29AB-85HF && npm ci && npm run build && cd ../../..
+cd sources/depots/projet-PPCD-E9F3-BPAK && npm ci && npm run build && cd ../../..
+cd sources/depots/projet-KZAW-5J8M-KPFH && node scripts/build-site.js && cd ../../..
 ```
-
-Puis encoder en 15 s avec ffmpeg (H.264 + AAC) et déposer le MP4 et le JPG dans
-`site/media/apercus/`. Le son est conservé quand le jeu en a ; les vidéos doivent
-montrer du **gameplay continu**, pas seulement le menu.
 
 ## Publication
 
-1. Ouvrir `https://projets.nsi.xyz/admin/publications`.
-2. Corriger la fiche publique (titre, pitch, prénoms, classe, année, liens).
+1. Ouvrir `https://projets.nsi.xyz/enseignant/galerie/jeux`.
+2. Corriger la fiche publique : titre, description, prénoms, ordre, URL.
 3. Cliquer sur **Publier**.
-4. Regénérer le catalogue et déployer :
+4. Vérifier l'export : `curl -s 'https://projets.nsi.xyz/api/public/projects?target=jeux'`.
+5. Construire et déployer :
 
 ```bash
-node scripts/build-catalogue.mjs
-npx wrangler pages deploy site --project-name jeux-nsi-xyz --branch main
+npm run build
+npm run deploy
 ```
 
-L'API `GET /api/public/projects?target=jeux` sert de source de vérité ; le build ne
-publie jamais un projet non publié côté plateforme.
+Le build échoue si l'export est vide, sauf avec `--allow-empty`. Le mode
+`npm run build:local` existe uniquement pour prévisualiser avant publication.
+
+## Métriques
+
+Les métriques sont des **indicateurs de fabrication**, pas une note ni un
+classement. Elles sont calculées uniquement à partir des dépôts et journaux
+privés, puis publiées sous forme d'agrégats.
+
+| Métrique | Définition |
+|---|---|
+| **Prompts** | Échanges non triviaux du journal : les « ok », « continue », « merci », etc. sont ignorés. Si le total est inférieur à 42, la galerie affiche « moins de 42 prompts ». |
+| **Jours de travail** | Nombre de dates distinctes dans le journal. |
+| **Période** | Première et dernière date du journal. |
+| **Lignes de code** | Lignes non vides en HTML/CSS/JS/TS/GLSL, hors `vendor/`, `dist/`, `node_modules/`, fichiers minifiés et lignes de données de plus de 5 000 caractères. |
+| **Poids du code** | Octets de ces mêmes fichiers. |
+| **Poids du jeu** | Taille de `site/jeux/<id>/`, assets inclus. |
+
+Aetherclash est mesuré sur `sources/aetherclash/index.html`, pas sur la maquette
+de son dépôt. Pour Tout Sauf, `modele3d/` est exclu.
+
+## Citations
+
+- `scripts/proposer-citations.mjs` produit des candidats dans
+  `sources/citations-proposees.json` (privé, ignoré).
+- Le professeur relit, corrige et recopie les citations validées dans
+  `donnees/citations.json`.
+- La galerie affiche au maximum quelques citations par jeu, dans la modale.
+- Ne jamais publier automatiquement un prompt brut : les journaux peuvent
+  contenir des maladresses, des noms ou des liens personnels.
+
+## Médias et Git LFS
+
+Les vidéos et affiches sont versionnées avec **Git LFS** :
+
+```bash
+git lfs install
+git lfs track "site/media/apercus/*.mp4" "site/media/apercus/*.jpg"
+```
+
+Le fichier `.gitattributes` est déjà en place. Les vidéos restent sous 20 Mo
+chacune (qualité souhaitée) ; la charte est dans `docs/APERCUS.md`.
+
+En cas de clone sans LFS, les médias peuvent être restaurés depuis la sauvegarde
+locale. `site/catalogue.json` et `site/jeux/` sont générés et ignorés.
 
 ## Confidentialité
 
-- Prénoms uniquement, jamais de nom complet, e-mail, note ou identifiant login.
-- Aucun dépôt privé (`depot`) dans `catalogue.json`.
-- Les dépôts élèves et le prototype sont ignorés par Git.
+- **Prénoms uniquement** : jamais de nom complet, e-mail, note, identifiant login
+  ni dépôt privé dans `site/catalogue.json`.
+- `donnees/projets.json` ne contient que des champs publics.
+- `sources/associations.json` et `sources/citations-proposees.json` sont ignorés.
+- Les journaux ne sont jamais publiés : seuls des agrégats et des citations
+  relues le sont.
 
-## Limites
+## Limites connues
 
 - Pas encore de GitHub Action `publish-jeux` : le déploiement est manuel.
-- Les aperçus du prototype sont en cours de remplacement ; certains montrent encore
-  le menu.
-- Trois jeux chargent des CDN externes (jsDelivr, unpkg, Google Fonts), autorisés par
-  la CSP `/jeux/*`.
-- Pas encore de page détail par projet ni de filtres année/classe.
+- Le multijoueur d'Aetherclash utilise PeerJS (tiers) et celui d'Arène tactique un
+  broker MQTT public : le solo ne dépend pas de ces services, le multijoueur si.
+- Les jeux restent des pages autonomes : leur code source est lisible par nature.
+- Pas encore de page détail par jeu : la fiche complète est dans la modale.

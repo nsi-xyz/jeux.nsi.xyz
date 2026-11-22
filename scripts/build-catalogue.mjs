@@ -1,13 +1,19 @@
 #!/usr/bin/env node
 /**
- * Génère `site/catalogue.json` pour la galerie.
+ * Génère `site/catalogue.json`.
  *
- * - Par défaut : lit l'export public de projets.nsi.xyz (source de vérité).
- * - `--demo`  : utilise le prototype local `github/data/jeux.json` pour tester
- *               la mise en page sans publier les projets. NE PAS DÉPLOYER ce mode.
+ * Source de vérité : l'export public de projets.nsi.xyz.
+ * - `--local` : utilise la copie locale `donnees/projets.json` pour prévisualiser
+ *   la galerie avant publication. Ne pas déployer ce mode.
+ * - `--allow-empty` : accepte un export vide (utile pour un déploiement de secours).
  *
- * Les liens des jeux sont réécrits vers les instances locales `/jeux/<id>/`
- * quand elles existent, pour éviter les liens cassés.
+ * La galerie enrichit chaque projet publié avec :
+ * - son identifiant local et son instance hébergée sous `/jeux/<id>/` ;
+ * - son aperçu vidéo et son affiche ;
+ * - ses métriques agrégées (`donnees/metriques.json`) ;
+ * - ses citations relues (`donnees/citations.json`).
+ *
+ * Aucun champ privé (dépôt, declarationId, nom complet, login…) n'est recopié.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -15,9 +21,25 @@ import path from 'node:path';
 const ROOT = process.cwd();
 const SITE = path.join(ROOT, 'site');
 const OUT = path.join(SITE, 'catalogue.json');
+const LOCAL = path.join(ROOT, 'donnees', 'projets.json');
+const METRICS = path.join(ROOT, 'donnees', 'metriques.json');
+const CITATIONS = path.join(ROOT, 'donnees', 'citations.json');
 const API = 'https://projets.nsi.xyz/api/public/projects?target=jeux';
-const DEMO = process.argv.includes('--demo');
-const PROTOTYPE = path.join(ROOT, 'github', 'data', 'jeux.json');
+
+const args = new Set(process.argv.slice(2));
+const LOCAL_MODE = args.has('--local');
+const ALLOW_EMPTY = args.has('--allow-empty');
+const API_FILE = [...args].find((arg) => arg.startsWith('--api-file='))?.slice('--api-file='.length);
+
+function readJson(file, fallback) {
+  if (!fs.existsSync(file)) return fallback;
+  return JSON.parse(fs.readFileSync(file, 'utf8'));
+}
+
+function capitalize(value) {
+  const text = String(value || '').trim();
+  return text ? text.charAt(0).toUpperCase() + text.slice(1) : text;
+}
 
 function normalize(value) {
   return String(value || '')
@@ -28,137 +50,165 @@ function normalize(value) {
     .toLowerCase();
 }
 
-function localPath(id) {
+function localIndex(id) {
   return path.join(SITE, 'jeux', id, 'index.html');
 }
 
-// Certains aperçus ont un nom de fichier différent (version longue, refonte…).
-const PREVIEW_OVERRIDES = {
-  'le-dedale': 'le-dedale-42s-v3',
-  'nectar-rush': 'nectar-rush-21s',
-  'clairieres-perdues': 'clairieres-perdues-21s',
-  'wildlife-attack': 'wildlife-attack-21s',
-  'tout-sauf': 'tout-sauf-21s-v2',
-  'speed-run': 'speed-run-21s',
-  'dernier-rempart': 'dernier-rempart-21s',
-  'aetherclash': 'aetherclash-21s',
-  'hidalgame': 'hidalgame-42s',
-  'forteresse': 'forteresse-42s',
-  'pax-francia': 'pax-francia-42s',
-  'secteur-6': 'secteur6-42s',
-  'time-breaker': 'time-breaker-42s',
-  'crimson-keep': 'crimson-keep-42s',
-  'eclats-aurore': 'eclats-aurore-42s',
-  'arene-tactique': 'arene-tactique-42s',
-  'derniere-ligne': 'derniere-ligne-42s',
-  'chasse-diamants': 'chasse-diamants-42s',
-  'legende-9': 'legende9-42s',
-  'world-war-like-1': 'worldwarlike1-42s',
-  'arene-neon': 'arene-neon-42s',
-  'ligue-042': 'ligue042-42s',
-  'da-nang-65': 'danang65-42s',
-};
-
 function versioned(rel) {
+  if (!rel) return null;
   const file = path.join(SITE, rel);
-  const stat = fs.statSync(file);
-  return `${rel}?v=${Math.floor(stat.mtimeMs).toString(36)}`;
+  if (!fs.existsSync(file)) return null;
+  return `${rel}?v=${Math.floor(fs.statSync(file).mtimeMs).toString(36)}`;
 }
 
-function previewPath(id) {
-  const fileId = PREVIEW_OVERRIDES[id] || id;
-  const mp4 = path.join(SITE, 'media', 'apercus', `${fileId}.mp4`);
-  const jpg = path.join(SITE, 'media', 'apercus', `${fileId}.jpg`);
+const localData = readJson(LOCAL, { promptFloor: 42, projects: [] });
+const metricsData = readJson(METRICS, { projects: {} });
+const citationsData = readJson(CITATIONS, { projects: {} });
+const localProjects = Array.isArray(localData.projects) ? localData.projects : [];
+const promptFloor = Number(localData.promptFloor) || 42;
+
+const bySlug = new Map();
+const byTitle = new Map();
+for (const project of localProjects) {
+  if (project.platformSlug) bySlug.set(project.platformSlug, project);
+  for (const title of [project.platformTitle, project.title]) {
+    const key = normalize(title);
+    if (key && !byTitle.has(key)) byTitle.set(key, project);
+  }
+}
+
+function findLocal(apiProject) {
+  return bySlug.get(apiProject.slug)
+    || byTitle.get(normalize(apiProject.title))
+    || byTitle.get(normalize(apiProject.slug));
+}
+
+function enrich(project, local) {
+  const id = local?.id || String(project.slug || project.id || '')
+    .replace(/[^a-z0-9-]/gi, '-')
+    .toLowerCase();
+  const hasLocal = fs.existsSync(localIndex(id));
+  const metrics = metricsData.projects?.[id] || null;
+  const citations = Array.isArray(citationsData.projects?.[id])
+    ? citationsData.projects[id].filter((quote) => quote && typeof quote.text === 'string' && quote.text.trim())
+    : [];
+
   return {
-    preview: fs.existsSync(mp4) ? versioned(`media/apercus/${fileId}.mp4`) : null,
-    poster: fs.existsSync(jpg) ? versioned(`media/apercus/${fileId}.jpg`) : null,
+    id,
+    platformSlug: project.slug || local?.platformSlug || null,
+    title: project.title || local?.title || 'Projet sans titre',
+    description: project.description || local?.description || '',
+    authors: (Array.isArray(project.authors) && project.authors.length
+      ? project.authors
+      : (local?.authors || [])).map(capitalize),
+    classCode: project.classCode || local?.classCode || '',
+    year: project.year || local?.year || '',
+    type: project.type || local?.type || 'jeu',
+    url: hasLocal ? `/jeux/${id}/` : (project.url || null),
+    local: hasLocal,
+    preview: versioned(local?.preview),
+    poster: versioned(local?.poster),
+    son: Boolean(local?.son),
+    order: Number(project.order) || local?.order || 0,
+    publishedAt: project.publishedAt || null,
+    metrics,
+    citations: citations.map((quote) => ({
+      text: String(quote.text).trim(),
+      date: quote.date || null,
+    })),
   };
 }
 
-function stripPrivate(project) {
-  const {
-    depot, declarationId, editionId, target, ...publicFields
-  } = project;
-  return publicFields;
-}
-
-function fromDemo() {
-  if (!fs.existsSync(PROTOTYPE)) throw new Error(`Prototype introuvable : ${PROTOTYPE}`);
-  const jeux = JSON.parse(fs.readFileSync(PROTOTYPE, 'utf8')).jeux || [];
-  return jeux.map((jeu, index) => {
-    const local = fs.existsSync(localPath(jeu.id));
-    const preview = previewPath(jeu.id);
-    return stripPrivate({
-      ...jeu,
-      url: local ? `/jeux/${jeu.id}/` : jeu.url,
-      local,
-      preview: preview.preview,
-      poster: preview.poster,
-      son: Boolean(jeu.son),
-      order: index,
-      type: jeu.type || 'jeu',
-      authors: Array.isArray(jeu.authors) ? jeu.authors : [],
-      classCode: jeu.classCode || '',
-      year: jeu.year || '',
-      publishedAt: null,
-    });
-  });
+function assertNoPrivate(projects) {
+  const forbidden = ['depot', 'declarationId', 'editionId', 'lastName', 'login', 'email'];
+  const leaked = projects.flatMap((project) => forbidden.filter((key) => key in project).map((key) => `${project.id}.${key}`));
+  if (leaked.length) throw new Error(`Champ privé dans le catalogue : ${leaked.join(', ')}`);
 }
 
 async function fromApi() {
-  const response = await fetch(API, { headers: { accept: 'application/json' } });
-  if (!response.ok) throw new Error(`API ${response.status}`);
-  const payload = await response.json();
-  const projects = Array.isArray(payload.projects) ? payload.projects : [];
+  let payload;
+  if (API_FILE) {
+    payload = JSON.parse(fs.readFileSync(path.resolve(ROOT, API_FILE), 'utf8'));
+  } else {
+    const response = await fetch(API, { headers: { accept: 'application/json' } });
+    if (!response.ok) throw new Error(`API ${response.status}`);
+    payload = await response.json();
+  }
+  const apiProjects = Array.isArray(payload.projects) ? payload.projects : [];
+  if (!apiProjects.length && !ALLOW_EMPTY) {
+    throw new Error(
+      'Aucun projet publié sur projets.nsi.xyz. Publie les fiches depuis /enseignant/galerie/jeux, ' +
+      'ou utilise `node scripts/build-catalogue.mjs --local` pour prévisualiser.'
+    );
+  }
 
-  // Correspondance titre API -> identifiant local du prototype.
-  const prototype = fs.existsSync(PROTOTYPE)
-    ? JSON.parse(fs.readFileSync(PROTOTYPE, 'utf8')).jeux || []
-    : [];
-  const byTitle = new Map(prototype.map((jeu) => [normalize(jeu.title), jeu]));
-
-  return projects.map((project) => {
-    const match = byTitle.get(normalize(project.title));
-    const id = match?.id || String(project.slug || project.id || '').replace(/[^a-z0-9-]/gi, '-').toLowerCase();
-    const local = fs.existsSync(localPath(id));
-    const preview = previewPath(id);
-    return stripPrivate({
-      ...project,
-      id,
-      url: local ? `/jeux/${id}/` : project.url,
-      local,
-      preview: preview.preview,
-      poster: preview.poster,
-      son: Boolean(match?.son),
-      order: Number(project.order) || 0,
-      type: project.type || 'jeu',
-      authors: Array.isArray(project.authors) ? project.authors : [],
-      classCode: project.classCode || '',
-      year: project.year || '',
-      publishedAt: project.publishedAt || null,
-    });
+  const matched = new Set();
+  const projects = apiProjects.map((project) => {
+    const local = findLocal(project);
+    if (local) matched.add(local.id);
+    return enrich(project, local);
   });
+
+  const missing = apiProjects.filter((project) => !findLocal(project));
+  if (missing.length) {
+    console.log('Projets publiés sans correspondance locale :');
+    for (const project of missing) console.log(` - ${project.slug} (${project.title})`);
+  }
+  const unpublished = localProjects.filter((project) => !matched.has(project.id));
+  if (unpublished.length) {
+    console.log(`Projets locaux non publiés (${unpublished.length}) : ${unpublished.map((project) => project.id).join(', ')}`);
+  }
+  return { projects, source: 'projets.nsi.xyz' };
+}
+
+function fromLocal() {
+  const projects = localProjects.map((project) => enrich({
+    slug: project.platformSlug,
+    title: project.title,
+    description: project.description,
+    authors: project.authors,
+    classCode: project.classCode,
+    year: project.year,
+    type: project.type,
+    url: null,
+    order: project.order,
+    publishedAt: null,
+  }, project));
+  return { projects, source: 'donnees/projets.json' };
 }
 
 async function main() {
-  const projects = DEMO ? fromDemo() : await fromApi();
+  const { projects, source } = LOCAL_MODE ? fromLocal() : await fromApi();
+  const cleaned = projects
+    .filter((project) => project.title)
+    .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, 'fr'));
+
+  const ids = new Set();
+  for (const project of cleaned) {
+    if (ids.has(project.id)) throw new Error(`Identifiant dupliqué : ${project.id}`);
+    ids.add(project.id);
+    if (!project.preview) console.warn(`! ${project.id} : aperçu manquant`);
+    if (!project.poster) console.warn(`! ${project.id} : affiche manquante`);
+    if (!project.local) console.warn(`! ${project.id} : instance locale absente, lien externe utilisé`);
+    if (!project.authors.length) console.warn(`! ${project.id} : aucun auteur`);
+  }
+  assertNoPrivate(cleaned);
+
   const catalogue = {
     version: 1,
     target: 'jeux',
-    mode: DEMO ? 'demo' : 'production',
+    mode: LOCAL_MODE ? 'local' : 'production',
+    source,
+    promptFloor,
     generatedAt: new Date().toISOString(),
-    count: projects.length,
-    projects,
+    count: cleaned.length,
+    projects: cleaned,
   };
+
   fs.mkdirSync(SITE, { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify(catalogue, null, 2) + '\n', 'utf8');
-
-  const leaked = projects.some((project) => 'depot' in project || 'declarationId' in project);
-  console.log(
-    `${projects.length} projet(s) → ${OUT} (${catalogue.mode})` +
-    (leaked ? ' — ATTENTION : champ privé détecté' : '')
-  );
-  if (DEMO) console.log('Mode démo : ne pas déployer cette version.');
+  console.log(`\n${cleaned.length} projet(s) → ${OUT} (${catalogue.mode}, ${source})`);
+  if (LOCAL_MODE) console.log('Mode local : ne pas déployer cette version.');
 }
 
 main().catch((error) => {

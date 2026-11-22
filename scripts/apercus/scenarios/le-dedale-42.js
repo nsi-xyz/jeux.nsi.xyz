@@ -1,7 +1,7 @@
 /**
  * Scénario de tournage de l'aperçu 42 s du Dédale.
  *
- * Le module est appelé par github/outils/apercus/capture.js.
+ * Le module est appelé par scripts/apercus/capture.js.
  * Segment choisi avec SEGMENT=titre|hall|habitation|stockage|energie|laboratoires|qte|fuite.
  * Chaque segment produit ses images et son WAV ; l'assemblage se fait avec ffmpeg.
  */
