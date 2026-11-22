@@ -205,7 +205,10 @@ Index local public, versionné :
 
 - `platformSlug` permet d'associer la fiche publiée à l'instance locale **sans
   dépendre du titre**.
-- `title`, `description` et `authors` servent de repli en mode `--local`.
+- `platformTitle` permet de détecter si la plateforme a encore le titre de
+  déclaration. Dans ce cas, `title` (corrigé) est affiché ; dès que la plateforme
+  change le titre, c'est le titre de la plateforme qui gagne.
+- `title`, `description` et `authors` servent aussi de repli en mode `--local`.
 - Aucun champ `depot`, `declarationId`, `lastName` ou `login` ne doit y figurer.
 
 ### 6.3 `site/catalogue.json`

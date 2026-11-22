@@ -127,6 +127,11 @@ Le build échoue si l'export est vide, sauf avec `--allow-empty`. Le mode
 `npm run deploy` vérifie en plus que le catalogue est en `mode: "production"` et
 vient bien de `projets.nsi.xyz` : un catalogue local est refusé.
 
+**Titres corrigés** : tant que la fiche `projets.nsi.xyz` garde le titre de
+déclaration (`Tousaint`, `SPEED RUN`…), la galerie affiche le titre corrigé de
+`donnees/projets.json`. Dès que tu modifies le titre dans la plateforme, c'est le
+titre de la plateforme qui est utilisé.
+
 ## Métriques
 
 Les métriques sont des **indicateurs de fabrication**, pas une note ni un
