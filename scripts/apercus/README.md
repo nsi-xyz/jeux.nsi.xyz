@@ -1,7 +1,8 @@
 # Aperçus vidéo des jeux
 
-Chaque jeu de la galerie a une vidéo de 15 secondes au plus, avec le son du jeu quand il en a,
-dans `media/apercus/<id>.mp4`, et une affiche `media/apercus/<id>.jpg`. Elles sont produites à partir des dépôts des jeux,
+Chaque jeu de la galerie a une vidéo de **21 s ou 42 s**, avec le son du jeu quand il en a,
+dans `site/media/apercus/`, et une affiche JPG. Les 23 aperçus sont déclarés dans
+`donnees/projets.json`. Elles sont produites à partir des dépôts des jeux,
 servis en local et pilotés par un navigateur sans écran (Playwright).
 
 ## Prérequis
@@ -31,9 +32,9 @@ Le dossier `scripts/apercus/images/` n'est pas versionné.
 
 ## Ajouter un jeu
 
-1. Ajouter le jeu dans `data/jeux.json` (titre, description, url, dépôt).
+1. Ajouter le jeu dans `donnees/projets.json` et son dépôt dans `sources/associations.json`.
 2. Ajouter une ligne `run <id> <dossier du jeu>` dans `capturer-tout.sh`, avec les réglages ci-dessous.
-3. Capturer, contrôler, encoder, puis ajouter `preview` et `poster` au jeu dans `data/jeux.json`.
+3. Capturer, contrôler, encoder, puis renseigner `preview` et `poster` dans `donnees/projets.json`.
 
 ## Réglages de `capture.js`
 
@@ -63,7 +64,7 @@ Le son reste donc calé sur la vidéo, même pour les jeux 3D capturés très le
 `<audio>` (musiques en fichiers) sont décodés et joués dans ce même contexte.
 
 `encoder.sh` ajoute le son à la vidéo s'il n'est pas silencieux et égalise son volume d'un jeu à
-l'autre. Il faut alors mettre `"son": true` au jeu dans `data/jeux.json` : le site n'affiche le
+l'autre. Il faut alors mettre `"son": true` au jeu dans `donnees/projets.json` : le site affiche le
 bouton de son que pour ces jeux.
 
 Sans `STEPS` ni `PLAY`, le pilote clique sur les boutons du type « Jouer », « Commencer »,

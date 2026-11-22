@@ -1,4 +1,5 @@
-// Enregistre les images (450 à 30 i/s, soit 15 s) et le son d'un aperçu, pour un jeu servi en local.
+// Enregistre les images (450 par défaut, soit 15 s ; les scénarios de la galerie visent 21 ou 42 s)
+// et le son d'un aperçu, pour un jeu servi en local.
 // usage : node capture.js <id> <dossier racine du jeu> <dossier de sortie> [scénario.js]
 // Images dans <sortie>/<id>/, son dans <sortie>/<id>.wav. Réglages : voir scripts/apercus/README.md.
 const { chromium } = require('playwright');

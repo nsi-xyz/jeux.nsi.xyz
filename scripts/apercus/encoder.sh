@@ -1,7 +1,7 @@
 #!/bin/bash
 # Transforme les images et le son d'un aperçu en vidéo (avec le son s'il y en a) et en affiche.
 # usage : bash scripts/apercus/encoder.sh <id> [dernière image à garder]
-# Si le jeu a du son, ajouter "son": true à ce jeu dans data/jeux.json (le script le signale).
+# Si le jeu a du son, ajouter "son": true à ce jeu dans donnees/projets.json (le script le signale).
 cd "$(dirname "$0")" || exit 1
 ID="${1:?id du jeu}"; DIR="images/$ID"; WAV="images/$ID.wav"; DEST=../../media/apercus
 N=$(ls "$DIR"/*.jpg | wc -l); LAST="${2:-$((N - 1))}"; DUR=$(echo "scale=3; ($LAST + 1) / 30" | bc)
