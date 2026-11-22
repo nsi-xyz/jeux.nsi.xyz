@@ -96,7 +96,8 @@ jeux.nsi.xyz/
 - `donnees/` est **public et versionné** : aucun champ privé.
 - `sources/` n'est **jamais déployé** ; les dépôts et le prototype sont ignorés.
 - `site/` est exactement ce qui est déployé sur Cloudflare Pages.
-- `site/jeux/` et `site/catalogue.json` sont générés : ne pas les éditer à la main.
+- `site/jeux/` est généré par `assembler-jeux.mjs` mais **versionné en LFS** pour la GitHub Action : ne pas l’éditer à la main, et le committer après un rebuild.
+- `site/catalogue.json` est généré et ignoré.
 - `site/media/apercus/` est versionné avec Git LFS.
 
 ---
@@ -308,7 +309,17 @@ préfère aux valeurs locales ; le manifeste local reste le repli.
 
 ## 10. Déploiement
 
-Le déploiement est manuel :
+Le déploiement nominal se fait depuis `projets.nsi.xyz` :
+
+- **Préremplir depuis jeux.nsi.xyz** importe les données publiques du dépôt ;
+- **Publier la sélection** publie puis déclenche `repository_dispatch: publish-jeux` ;
+- **Déployer la galerie** déclenche le même workflow sans publier.
+
+La GitHub Action `.github/workflows/publish.yml` reconstruit le catalogue et
+déploie `site/` sur Cloudflare Pages. Elle utilise Git LFS pour `site/jeux/` et
+`site/media/apercus/`.
+
+Déploiement manuel de secours :
 
 ```bash
 npm run build
@@ -346,8 +357,7 @@ Ne jamais déployer un catalogue `mode: "local"`.
 
 1. **Publier les 23 projets** depuis `/enseignant/galerie/jeux`.
 2. Vérifier l'export API (`count = 23`) puis déployer.
-3. Ajouter une GitHub Action `publish-jeux` (déclenchée par
-   `projets.nsi.xyz`) avec Git LFS.
+3. Tester la GitHub Action `publish-jeux` en production.
 4. Ajouter une page détail par jeu si nécessaire.
 5. Ajouter des filtres année/classe/type.
 6. Documenter les licences des musiques et modèles 3D.
@@ -366,6 +376,8 @@ Ne jamais déployer un catalogue `mode: "local"`.
   suppression, force-push.
 - **Mettre à jour** `README.md` et `AGENTS.md` quand l'architecture change.
 - **Ne pas committer** `sources/depots/`, `sources/prototype/`, `.env`,
-  `.dev.vars`, `node_modules/`, `dist/`, `site/jeux/`, `site/catalogue.json`.
+  `.dev.vars`, `node_modules/`, `dist/`, `site/catalogue.json`.
+- **Committer** les modifications de `site/jeux/` et `site/media/apercus/`
+  (Git LFS) quand les instances ou les aperçus changent.
 - **Ne pas exposer** de données personnelles ni de secret.
 - En cas de doute sur une donnée ou une publication : **demander**.

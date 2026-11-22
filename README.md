@@ -182,20 +182,43 @@ de son dépôt. Pour Tout Sauf, `modele3d/` est exclu.
 - Ne jamais publier automatiquement un prompt brut : les journaux peuvent
   contenir des maladresses, des noms ou des liens personnels.
 
+## Déploiement depuis projets.nsi.xyz
+
+La plateforme expose maintenant les mêmes boutons que pour l'art :
+
+- **Préremplir depuis jeux.nsi.xyz** : lit `donnees/projets.json`,
+  `donnees/metriques.json` et `donnees/citations.json` depuis le dépôt public,
+  puis crée les brouillons ;
+- **Publier la sélection** : publie les fiches cochées et déclenche
+  `repository_dispatch: publish-jeux` ;
+- **Déployer la galerie** : déclenche le même déploiement sans publier.
+
+La GitHub Action `.github/workflows/publish.yml` reconstruit `site/catalogue.json`
+depuis l'API, puis déploie `site/` sur Cloudflare Pages. Elle a besoin de :
+
+- `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID` dans les secrets du dépôt
+  `jeux.nsi.xyz` ;
+- `GITHUB_ADMIN_TOKEN` côté `projets.nsi.xyz`, avec accès en écriture à
+  `nsi-xyz/jeux.nsi.xyz` pour le `repository_dispatch`.
+
 ## Médias et Git LFS
 
-Les vidéos et affiches sont versionnées avec **Git LFS** :
+Les vidéos, affiches et instances de jeux sont versionnées avec **Git LFS** :
 
 ```bash
 git lfs install
-git lfs track "site/media/apercus/*.mp4" "site/media/apercus/*.jpg"
+git lfs track "site/media/apercus/*.mp4" "site/media/apercus/*.jpg" "site/jeux/**"
 ```
 
 Le fichier `.gitattributes` est déjà en place. Les vidéos restent sous 20 Mo
 chacune (qualité souhaitée) ; la charte est dans `docs/APERCUS.md`.
 
+`site/jeux/` est versionné en LFS pour que la GitHub Action puisse déployer la
+galerie sans accès aux dépôts privés. Après un `npm run build:jeux`, il faut donc
+committer les instances modifiées.
+
 En cas de clone sans LFS, les médias peuvent être restaurés depuis la sauvegarde
-locale. `site/catalogue.json` et `site/jeux/` sont générés et ignorés.
+locale. Seul `site/catalogue.json` est généré et ignoré.
 
 ## Confidentialité
 
@@ -208,7 +231,6 @@ locale. `site/catalogue.json` et `site/jeux/` sont générés et ignorés.
 
 ## Limites connues
 
-- Pas encore de GitHub Action `publish-jeux` : le déploiement est manuel.
 - Le multijoueur d'Aetherclash utilise PeerJS (tiers) et celui d'Arène tactique un
   broker MQTT public : le solo ne dépend pas de ces services, le multijoueur si.
 - Les jeux restent des pages autonomes : leur code source est lisible par nature.
