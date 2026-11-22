@@ -1,13 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="jeux.nsi.xyz">
-	<defs>
-		<linearGradient id="g" x1="10" y1="8" x2="54" y2="58" gradientUnits="userSpaceOnUse">
-			<stop offset="0" stop-color="#9dbcff"/>
-			<stop offset="1" stop-color="#3d73f0"/>
-		</linearGradient>
-	</defs>
-	<rect width="64" height="64" rx="16" fill="#070b14"/>
-	<path d="M18 19h28a10 10 0 0 1 10 10v6a10 10 0 0 1-17 7.2L37 40H27l-2 2.2A10 10 0 0 1 8 35v-6a10 10 0 0 1 10-10Z" fill="url(#g)"/>
-	<circle cx="23" cy="30" r="3" fill="#070b14"/>
-	<circle cx="41" cy="30" r="3" fill="#070b14"/>
-	<path d="M31 25v10M26 30h10" stroke="#070b14" stroke-width="2.6" stroke-linecap="round"/>
+  <rect width="64" height="64" rx="18" fill="#6cdbc4"/>
+  <g transform="translate(7.5 7.5) scale(7)" fill="#0d211d" shape-rendering="crispEdges">
+    <path d="M1 1h1v1H1zM5 1h1v1H5zM2 2h3v1H2zM1 3h1v1H1zM3 3h1v1H3zM5 3h1v1H5zM0 4h7v1H0zM0 5h1v1H0zM2 5h3v1H2zM6 5h1v1H6zM1 6h1v1H1zM5 6h1v1H5z"/>
+  </g>
 </svg>
