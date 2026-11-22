@@ -1,0 +1,10 @@
+Polices auto-hébergées
+======================
+
+- Sora (500, 600, 700) — SIL Open Font License 1.1
+  https://fonts.google.com/specimen/Sora
+- Plus Jakarta Sans (400, 500, 600, 700) — SIL Open Font License 1.1
+  https://fonts.google.com/specimen/Plus+Jakarta+Sans
+
+Les fichiers WOFF2 de ce dossier proviennent de Google Fonts (subset latin).
+Ils sont servis localement pour éviter toute requête vers un domaine tiers.

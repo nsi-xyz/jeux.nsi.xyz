@@ -1,9 +1,13 @@
 {
   "name": "jeux-nsi-xyz",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Galerie publique des jeux et applications web des élèves de NSI",
   "scripts": {
+    "build": "node scripts/heberger-jeux.mjs && node scripts/build-catalogue.mjs",
+    "build:jeux": "node scripts/heberger-jeux.mjs",
+    "build:catalogue": "node scripts/build-catalogue.mjs",
+    "demo": "node scripts/build-catalogue.mjs --demo",
     "deploy": "wrangler pages deploy site --project-name jeux-nsi-xyz --branch main"
   },
   "devDependencies": {

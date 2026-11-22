@@ -1,3 +1,21 @@
 node_modules/
 .wrangler/
 .DS_Store
+
+# Sources locales non publiques
+sources/depots/
+sources/prototype/
+sources/associations.json
+
+# Anciens chemins (avant réorganisation)
+depots/
+github/
+
+# Instances des jeux assemblées au build (générées depuis sources/depots/)
+site/jeux/
+
+# Catalogue généré depuis projets.nsi.xyz
+site/catalogue.json
+
+# Les médias sont versionnés avec Git LFS (voir .gitattributes).
+# En cas de clone sans LFS, ils restent récupérables depuis la sauvegarde.
