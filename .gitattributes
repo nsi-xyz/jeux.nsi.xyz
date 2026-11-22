@@ -1,3 +1,6 @@
 # Vidéos et affiches de la galerie : Git LFS (fichiers binaires lourds)
 site/media/apercus/*.mp4 filter=lfs diff=lfs merge=lfs -text
 site/media/apercus/*.jpg filter=lfs diff=lfs merge=lfs -text
+
+# Instances assemblées des jeux : nécessaires au déploiement GitHub Action
+site/jeux/** filter=lfs diff=lfs merge=lfs -text

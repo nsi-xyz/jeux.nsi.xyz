@@ -8,9 +8,6 @@ sources/prototype/
 sources/associations.json
 sources/citations-proposees.json
 
-# Instances des jeux assemblées au build (générées depuis sources/depots/)
-site/jeux/
-
 # Catalogue généré depuis projets.nsi.xyz
 site/catalogue.json
 
