@@ -88,10 +88,12 @@ function enrich(project, local) {
     .replace(/[^a-z0-9-]/gi, '-')
     .toLowerCase();
   const hasLocal = fs.existsSync(localIndex(id));
-  const metrics = metricsData.projects?.[id] || null;
-  const citations = Array.isArray(citationsData.projects?.[id])
-    ? citationsData.projects[id].filter((quote) => quote && typeof quote.text === 'string' && quote.text.trim())
-    : [];
+  const metrics = project.metrics || metricsData.projects?.[id] || null;
+  const sourceCitations = Array.isArray(project.citations)
+    ? project.citations
+    : (citationsData.projects?.[id] || []);
+  const citations = sourceCitations
+    .filter((quote) => quote && typeof quote.text === 'string' && quote.text.trim());
 
   return {
     id,
