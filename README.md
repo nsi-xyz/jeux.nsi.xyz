@@ -178,7 +178,7 @@ de son dépôt. Pour Tout Sauf, `modele3d/` est exclu.
   `sources/citations-proposees.json` (privé, ignoré).
 - Le professeur relit, corrige et recopie les citations validées dans
   `donnees/citations.json`.
-- La galerie affiche au maximum quelques citations par jeu, dans la modale.
+- La galerie affiche **3 citations par jeu** dans la modale.
 - Ne jamais publier automatiquement un prompt brut : les journaux peuvent
   contenir des maladresses, des noms ou des liens personnels.
 

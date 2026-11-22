@@ -114,7 +114,7 @@ jeux.nsi.xyz/
 | Aperçus | **23 refaits** : 21 s ou 42 s, MP4 + JPG (~265 Mo) |
 | Dépendances | Google Fonts et three.js **vendorisés** ; plus de CDN dans le HTML |
 | Métriques | **23 projets** mesurés dans `donnees/metriques.json` |
-| Citations | **22 projets** avec 27 citations relues dans `donnees/citations.json` |
+| Citations | **23 projets** avec 69 citations relues (3 par jeu) dans `donnees/citations.json` |
 
 **Conséquence** : la galerie publique affiche « La galerie se prépare » tant que
 les 23 fiches ne sont pas publiées depuis `projets.nsi.xyz`. C'est un prérequis,

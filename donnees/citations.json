@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "Citations relues par le professeur. Une citation par jeu, sans nom complet ni lien personnel.",
+  "note": "Citations relues par le professeur. Trois par jeu, dont un prompt technique quand il existe.",
   "projects": {
     "hidalgame": [
       {
@@ -10,17 +10,37 @@
       {
         "text": "Tu veux déjà mettre en ligne là ? On a beaucoup de travail sur le jeu en lui-meme quand meme",
         "date": "2026-11-01"
+      },
+      {
+        "text": "Fais un audit de bugs, problèmes visuels, optimisation et tout ça.",
+        "date": "2026-11-02"
       }
     ],
     "forteresse": [
       {
         "text": "je peux pas lancer cette erreure s affiche regle se probleme s il te plait",
         "date": "2026-10-21"
+      },
+      {
+        "text": "modifier l apparition des ennemi qui apparaissent petit a petit avec une animation d arriver simple pour eviter un spawn trop \"brute \"",
+        "date": "2026-10-14"
+      },
+      {
+        "text": "je me permet de te le notifier maintenant mais les texture son buggé on voit au travers tu peux le voir facilement quand les textures tournes",
+        "date": "2026-10-14"
       }
     ],
     "speed-run": [
       {
         "text": "j'ai remarqué un bug, quand on percute une voiture à pleine vitesse, notre voiture reste collé à l'autre",
+        "date": "2026-11-01"
+      },
+      {
+        "text": "change ça je sais pas pourquoi c'est comme ça",
+        "date": "2026-11-01"
+      },
+      {
+        "text": "le professeur peut donc me noter etc... avec ce qu'il a sur github ?",
         "date": "2026-11-01"
       }
     ],
@@ -32,9 +52,17 @@
       {
         "text": "et du coup notre conversation sera dans le journal ?",
         "date": "2026-10-31"
+      },
+      {
+        "text": "Fais en sorte que les bruitages pour faire peur arrivent moins souvent prcq la c trop",
+        "date": "2026-11-01"
       }
     ],
     "secteur-6": [
+      {
+        "text": "deja sur le jeu j'arrive pas à bouger la caméra, ensuite tu veux pas faire un système avec des personnages qui ont des armes différentes, tu peux créer un design de personnage ?",
+        "date": "2026-10-27"
+      },
       {
         "text": "Fais moi l'équilibrage stp",
         "date": "2026-10-27"
@@ -48,11 +76,27 @@
       {
         "text": "fais en sorte que gagner le ballon d'or soit vraiment complique, et gagner des trophées collectifs egalement",
         "date": "2026-11-01"
+      },
+      {
+        "text": "pour que le gardien puisse arreter un tir, il faut que le ballon touche sa main, et lorsque je fais une passe decisive, mieux vaut qu'on puisse voir la balle se deplacer et voir le joueur a qui on a fait la passer faire une reprise de volée directement apres avoir recu la balle",
+        "date": "2026-11-05"
+      },
+      {
+        "text": "les statistiques des roues sont trop maigres, mets en place des statistiques realistes",
+        "date": "2026-11-01"
       }
     ],
     "derniere-ligne": [
       {
         "text": "change la cinématique pour afficher une personne qui marche dans la rue et qui trébuche puis atterit dans les backroom. C'est libre de droits les backrooms ?",
+        "date": "2026-10-27"
+      },
+      {
+        "text": "je veux que les dégats et la cadence de tir des pnj augmentent au fur et a mesure pour pas qu'ils soient trop fort au début et trop faible a la fin",
+        "date": "2026-10-28"
+      },
+      {
+        "text": "mon prof mavait fait une démonstration pour commencer mon projet mais il a tres mal expliqué et ma dit de t'envoyer la fiche qu'il a donné et de te laisser faire",
         "date": "2026-10-27"
       }
     ],
@@ -60,36 +104,84 @@
       {
         "text": "Est ce que tu peux m'améliorer ça un peu plus intelligemment que Muse Spark ?",
         "date": "2026-10-14"
+      },
+      {
+        "text": "Je n'aime pas vraiment les réponses de l'IA. Elles ne sont pas claires et elles ne présentent pas correctement les conséquences. Par exemple lorsque je crée une alliance militaire ou économique, l'IA dit simplement que le plan a été effectué ou n'a pas été effectué sans aucunes précisions. Pareil pour les déclarations de guerre. Il n'y a pas de précisions. Pour les scénarios de guerre je voudrais quelque chose de plus immersif avec des tactiques a adopter pour gagner (l'armée la plus puissante ne gagne pas forcément, c'est l'armée qui utlise la meilleure tactique qui gagne).",
+        "date": "2026-11-08"
+      },
+      {
+        "text": "Bon. Le jeu est beaucoup trop simple. Il me faut vraiment un gameplay qui ressemble a War of Dots. Cette version ressemble beaucoup trop au jeu de tennis en 2D...",
+        "date": "2026-10-14"
       }
     ],
     "ligue-042": [
       {
         "text": "je ne dois pas créé un nouveau dossier pour commencer le projet ?",
         "date": "2026-10-17"
+      },
+      {
+        "text": "Dans le deuxième jeu il y a un problème sur le ronds de la raquettes à gauche, il y a un trés blanc en trop, corrige le",
+        "date": "2026-10-19"
+      },
+      {
+        "text": "avant de commencer le jeux, est ce que tout ce qu'il y a sur la feuille à été fait ?",
+        "date": "2026-10-19"
       }
     ],
     "time-breaker": [
       {
         "text": "Vas-y ! Mets moi un PNJ qui fume !",
         "date": "2026-10-20"
+      },
+      {
+        "text": "Sur le menu principal, y a ce trait blanc au milieu qui coupe l'écran. C'est moche. Supprime et mets les animations d'arrière plan à la place.",
+        "date": "2026-11-02"
+      },
+      {
+        "text": "Option A, ça doit respecter les consignes !",
+        "date": "2026-10-13"
       }
     ],
     "da-nang-65": [
       {
         "text": "pourquoi la touche q ne marche pas pour aller à gauche et c'est la touche a à la place ?",
         "date": "2026-10-20"
+      },
+      {
+        "text": "peut tu rajouter des effets gores ?",
+        "date": "2026-10-20"
+      },
+      {
+        "text": "en god mode, les startagèmes doivent êtres illimité et sans temps de recharge, les grenades doivent également être en illimité.",
+        "date": "2026-10-28"
       }
     ],
     "world-war-like-1": [
       {
         "text": "Il y a un bug car quand je vide complètement le chargeur, je ne vois pas l'animation, répare moi ça",
         "date": "2026-10-27"
+      },
+      {
+        "text": "connecté",
+        "date": "2026-11-01"
+      },
+      {
+        "text": "alors je crois qu'il y a erreur, peux tu me dire sur quelle compte github sur lequel tu es connecté",
+        "date": "2026-10-13"
       }
     ],
     "arene-tactique": [
       {
-        "text": "Mais là a fait un gros rectangle pas un serpent et il est trop proche du stand de tir.",
+        "text": "Ok c'est repartis aide moi à mettre en place le workflow",
+        "date": "2026-10-21"
+      },
+      {
+        "text": "Mais là a fait un gros rectangle pas un serpent et il est trop proche du stand de tir. Pour les flèche de feu on change et on a que 3 flèches enflammé",
         "date": "2026-10-26"
+      },
+      {
+        "text": "Corrige les bug liés aux multi joueurs",
+        "date": "2026-11-05"
       }
     ],
     "eclats-aurore": [
@@ -99,6 +191,10 @@
       },
       {
         "text": "on a le droit d'importer des elements ou pas ?",
+        "date": "2026-10-16"
+      },
+      {
+        "text": "quel est la maniere la plus optimal pour travailler sur le projet il y a des astuces technique dit moi?",
         "date": "2026-10-16"
       }
     ],
@@ -110,11 +206,23 @@
       {
         "text": "est ce que tu es capable de reflechir tout seul a l'amelioration du jeu ?",
         "date": "2026-11-01"
+      },
+      {
+        "text": "AJOUTE MAINTENANT D4AUTRES FOCTION TYPE NOT NOT POUR ANNULER",
+        "date": "2026-10-29"
       }
     ],
     "clairieres-perdues": [
       {
         "text": "tout est trop plat, surtout les zones de montagnes, on a l'impression de marcher sur une étendu gris",
+        "date": "2026-10-23"
+      },
+      {
+        "text": "le dernier boss est mal fait, il faut le toucher avec l'épée de lumière mais il se téléporte trop vite, nerf le en le faisant se téléporter uniquement quand il prend des degats",
+        "date": "2026-11-10"
+      },
+      {
+        "text": "j'aimerais créer un jeu dans le style de Dofus, est-ce réalisable ?",
         "date": "2026-10-23"
       }
     ],
@@ -122,11 +230,41 @@
       {
         "text": "la tete du bonhomme ne touce pas son corps",
         "date": "2026-11-01"
+      },
+      {
+        "text": "120 secondes c'est trop long, la map est trop courte, essaie de faire quelque chose de plus long, et de plus compliqué",
+        "date": "2026-10-29"
+      },
+      {
+        "text": "la on travaille dans le workflow?",
+        "date": "2026-10-29"
+      }
+    ],
+    "wildlife-attack": [
+      {
+        "text": "c'es normal que la case \"ligne (200)\" ne soit pas encore validée ?",
+        "date": "2026-10-31"
+      },
+      {
+        "text": "c'est possible d'animer ces éléments ?",
+        "date": "2026-10-31"
+      },
+      {
+        "text": "est ce que c'est possible : pour montrer le sens de l'orientation d'une pièce, faire une sorte de pointe à son cercle qui pointe dans ce sens ? Au lieu d'un petit triangle à l'intérieur du cercle.",
+        "date": "2026-10-31"
       }
     ],
     "aetherclash": [
       {
         "text": "Crée un jeu vidéo en ligne inspiré de Clash Royale, avec des graphismes 3D, des personnages originaux, des arènes et des combats en temps réel.",
+        "date": "2026-10-27"
+      },
+      {
+        "text": "Crée un jeu de stratégie 3D original inspiré du genre Clash Royale, avec des cartes, des arènes, une IA et du multijoueur.",
+        "date": "2026-10-27"
+      },
+      {
+        "text": "Rajoute des cartes à 1, 2 et 3 élixir, des cages de gobelins et des petites armées, et rends le jeu un peu plus facile.",
         "date": "2026-10-27"
       }
     ],
@@ -134,24 +272,56 @@
       {
         "text": "j'ai rien à rendre ducoup, mon prof le verra sur le dossier ?",
         "date": "2026-10-22"
+      },
+      {
+        "text": "dit moi, avant que je te pose des questions pour mon jeu, j'aimerais que le workflow.md soit dans le document journal stp",
+        "date": "2026-10-19"
+      },
+      {
+        "text": "ducoup, tout les fichiers sont dans le dossier journal ?",
+        "date": "2026-10-19"
       }
     ],
     "crimson-keep": [
       {
         "text": "je viens ce cloner, problème ù ?",
         "date": "2026-10-13"
+      },
+      {
+        "text": "Pourquoi mon prompt n'a pas été répertorié dans github desktop ?",
+        "date": "2026-10-24"
+      },
+      {
+        "text": "ce fond là ne me convient pas, il est trop enfantin. Il faut une tour cylindrique et plus d'éléments, tel que des orages, de la lave, des monstres etc.",
+        "date": "2026-10-24"
       }
     ],
     "dernier-rempart": [
       {
         "text": "tu peux poster le projet sur internet en tant que site ?",
         "date": "2026-10-27"
+      },
+      {
+        "text": "augmente de 15% le prix de toute les améliorations, ralentis l'animation de marche des rouges, étend le décor pour que ca fasse bizarre un peu de verdure dans une plaine verte",
+        "date": "2026-10-27"
+      },
+      {
+        "text": "agrandis encore, tu peux le faire s'adapter en fonction des tailles d'écrans?",
+        "date": "2026-11-08"
       }
     ],
     "arene-neon": [
       {
         "text": "fais des sprites à côté de chaque bonus quon peut avoir après les manches stp",
         "date": "2026-10-27"
+      },
+      {
+        "text": "1. un jeu de carte / collection c'est possible ? \n2. foot ou basket \n3. le joueur ouvre des cartes et des niveaux \n4. il faut tout collectionner \n5. élève de Terminale \n6. aucune",
+        "date": "2026-10-23"
+      },
+      {
+        "text": "1. oui \n2. oui \n3. oui\n4. oui\n5. oui\n6. oui\n7. oui \n8. oui \n9. oui \nje veux que tu me montres ensuite après avoir tout fait",
+        "date": "2026-11-03"
       }
     ]
   }
