@@ -132,6 +132,28 @@ déclaration (`Tousaint`, `SPEED RUN`…), la galerie affiche le titre corrigé 
 `donnees/projets.json`. Dès que tu modifies le titre dans la plateforme, c'est le
 titre de la plateforme qui est utilisé.
 
+**Préremplir les 23 fiches** : le dépôt `projets.nsi.xyz` sait importer les
+titres, pitchs, prénoms, URL hébergées, aperçus, affiches, citations et métriques
+depuis ce dépôt :
+
+```bash
+cd ~/Informatique/projets.nsi.xyz
+npm run jeux:import          # génère le SQL de brouillons
+npm run jeux:import:local    # applique en local
+npm run jeux:import:remote   # applique en production, après relecture
+```
+
+Cela crée des **brouillons**, jamais des publications automatiques. Les fiches
+déjà publiées sont ignorées, sauf avec `--force`.
+
+La fiche plateforme distingue désormais :
+
+- **URL d'origine** : le déploiement de l'élève (`url`) ;
+- **URL hébergée** : `https://jeux.nsi.xyz/jeux/<gameId>/` (`hostedUrl`) ;
+- **aperçu vidéo** (`previewUrl`) et **affiche** (`posterUrl`) ;
+- **citations du journal** (`citations`) ;
+- **métriques** en lecture seule (`metrics`).
+
 ## Métriques
 
 Les métriques sont des **indicateurs de fabrication**, pas une note ni un

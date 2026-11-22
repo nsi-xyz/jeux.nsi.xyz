@@ -84,7 +84,7 @@ function findLocal(apiProject) {
 }
 
 function enrich(project, local) {
-  const id = local?.id || String(project.slug || project.id || '')
+  const id = project.gameId || local?.id || String(project.slug || project.id || '')
     .replace(/[^a-z0-9-]/gi, '-')
     .toLowerCase();
   const hasLocal = fs.existsSync(localIndex(id));
@@ -93,6 +93,7 @@ function enrich(project, local) {
     ? project.citations
     : (citationsData.projects?.[id] || []);
   const citations = sourceCitations
+    .map((quote) => (typeof quote === 'string' ? { text: quote, date: null } : quote))
     .filter((quote) => quote && typeof quote.text === 'string' && quote.text.trim());
 
   // Tant que la fiche plateforme garde le titre de déclaration, on affiche le
@@ -126,10 +127,10 @@ function enrich(project, local) {
     classCode: project.classCode || local?.classCode || '',
     year: project.year || local?.year || '',
     type: project.type || local?.type || 'jeu',
-    url: hasLocal ? `/jeux/${id}/` : (project.url || null),
+    url: hasLocal ? `/jeux/${id}/` : (project.hostedUrl || project.url || null),
     local: hasLocal,
-    preview: versioned(local?.preview),
-    poster: versioned(local?.poster),
+    preview: project.previewUrl || versioned(local?.preview),
+    poster: project.posterUrl || versioned(local?.poster),
     son: Boolean(local?.son),
     order: Number(project.order) || local?.order || 0,
     publishedAt: project.publishedAt || null,

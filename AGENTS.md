@@ -178,8 +178,19 @@ Cache-Control: public, max-age=60
 ```
 
 Champs publics : `id`, `slug`, `title`, `description`, `authors`, `classCode`,
-`year`, `type`, `url`, `videoUrl`, `thumbnailUrl`, `order`, `publishedAt`.
-L'export ne contient **jamais** de note, nom complet, e-mail, login ou dépôt privé.
+`year`, `type`, `url` (URL d'origine), `gameId`, `hostedUrl`, `previewUrl`,
+`posterUrl`, `videoUrl`, `thumbnailUrl`, `citations`, `metrics`, `order`,
+`publishedAt`. L'export ne contient **jamais** de note, nom complet, e-mail,
+login ou dépôt privé.
+
+Les 23 fiches peuvent être préremplies depuis ce dépôt dans `projets.nsi.xyz` :
+
+```bash
+cd ~/Informatique/projets.nsi.xyz
+npm run jeux:import          # brouillons SQL
+npm run jeux:import:local    # D1 locale
+npm run jeux:import:remote   # production, après relecture
+```
 
 ### 6.2 `donnees/projets.json`
 
@@ -236,6 +247,8 @@ Généré. Champs API + enrichissements :
 ```
 
 `site/catalogue.json` est ignoré par Git : il est régénéré à chaque build.
+Si l'API fournit `previewUrl`, `posterUrl`, `citations` ou `metrics`, le build les
+préfère aux valeurs locales ; le manifeste local reste le repli.
 
 ---
 
