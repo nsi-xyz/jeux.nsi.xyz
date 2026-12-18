@@ -139,7 +139,10 @@
       "url": "https://stonks.neuille.xyz/",
       "poster": "media/apercus/stonks.jpg",
       "order": 6,
-      "metrics": null
+      "metrics": {
+        "prompts": 150,
+        "codeLines": 42666
+      }
     },
     {
       "id": "riposte",

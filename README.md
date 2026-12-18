@@ -24,7 +24,7 @@ leurs sous-domaines `*.jeux.nsi.xyz`.
 - **23 instances** assemblées dans `site/jeux/` (environ 65 Mo).
 - **23 projets élèves publiés** sur `projets.nsi.xyz` et **23 aperçus** de 21 s
   ou 42 s dans `site/media/apercus/` (environ 265 Mo), avec 69 citations relues.
-- **6 jeux de l'enseignant** (dont `iStonks` d'Ethan, en attente de ses métriques)
+- **6 jeux de l'enseignant** (dont `iStonks` d'Ethan : 150 prompts et 42 666 lignes)
   et **3 classiques revisités** (Riposte, OpenFront, QuakeJS), avec captures
   d'écran, dans `donnees/jeux-enseignant.json`.
 - Pour travailler avant publication : `npm run build:local` (ne pas déployer).
@@ -130,8 +130,7 @@ La galerie affiche trois groupes :
 2. **Les jeux de l'enseignant** : les jeux créés par Vincent (auteur `Vincent`,
    classe `Enseignant`, année `2026-2027`) : Avignon Karts, Bumper Balls, Hexa
    Chute, Paintball 3D, ORBIS, ainsi que `iStonks` d'Ethan (`Ethan · 0NSI-2026 ·
-   2026-2027`). Les métriques de `iStonks` seront complétées dès qu'elles seront
-   fournies.
+   2026-2027`, 150 prompts et 42 666 lignes).
 3. **Les classiques revisités** : les portages auto-hébergés Riposte: Frontline,
    OpenFront et QuakeJS, également crédités `Vincent · Enseignant · 2026-2027`.
 

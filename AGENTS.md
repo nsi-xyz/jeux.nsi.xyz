@@ -118,7 +118,7 @@ jeux.nsi.xyz/
 | Aperçus élèves | **23** : 21 s ou 42 s, MP4 + JPG (~265 Mo) |
 | Jeux du prof / portages | **6 + 3** dans `donnees/jeux-enseignant.json`, captures JPG, sans vidéo |
 | Dépendances | Google Fonts et three.js **vendorisés** ; plus de CDN dans le HTML |
-| Métriques | **23 projets élèves** dans `donnees/metriques.json` + métriques des jeux du prof/portages dans `jeux-enseignant.json` (`iStonks` en attente) |
+| Métriques | **23 projets élèves** dans `donnees/metriques.json` + métriques des jeux du prof/portages dans `jeux-enseignant.json` (`iStonks` : 150 prompts, 42 666 lignes) |
 | Citations | **23 projets** avec 69 citations relues (3 par jeu) dans `donnees/citations.json` |
 
 Pour prévisualiser sans publier : `npm run build:local` (ne pas déployer).
@@ -384,7 +384,7 @@ Ne jamais déployer un catalogue `mode: "local"`.
 5. Ajouter une page détail par jeu si nécessaire.
 6. Ajouter des filtres année/classe/type.
 7. Documenter les licences des musiques et modèles 3D.
-8. Ajouter les vidéos des jeux de l'enseignant et les métriques de `iStonks` quand elles arrivent.
+8. Ajouter les vidéos des jeux de l'enseignant.
 
 ---
 
