@@ -312,6 +312,8 @@ auteur/classe/année sont `Vincent` / `Enseignant` / `2026-2027` (sauf `Stonks` 
 - **Langue** : interface, documentation et commits en **français**.
 - **Style de commit** : `feat:`, `fix:`, `chore:`, `docs:`…
 - **Pas de framework** pour le front : HTML/CSS/JS natifs.
+- **Cache** : incrémenter `?v=` sur `app.js` et `style.css` dans `site/index.html`
+  après toute modification de ces fichiers.
 - **Pas de build de page** : `site/` reste déployable tel quel après assemblage.
 - **Sécurité** : aucun secret dans le dépôt ; valider les URL ; utiliser
   `textContent` ou échapper les données ; éviter `innerHTML` non maîtrisé.

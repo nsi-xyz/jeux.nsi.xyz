@@ -56,6 +56,10 @@ site/ → Cloudflare Pages
 Aucun appel réseau n'est fait par la galerie au chargement : elle lit uniquement
 `catalogue.json`, les polices locales et les médias locaux.
 
+**Cache du CDN** : après modification de `site/assets/js/app.js` ou
+`site/assets/css/style.css`, incrémenter le paramètre `?v=` correspondant dans
+`site/index.html` pour forcer le rechargement côté navigateur et CDN.
+
 ## Structure
 
 | Chemin | Rôle |
