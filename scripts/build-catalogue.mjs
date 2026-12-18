@@ -24,6 +24,7 @@ const OUT = path.join(SITE, 'catalogue.json');
 const LOCAL = path.join(ROOT, 'donnees', 'projets.json');
 const METRICS = path.join(ROOT, 'donnees', 'metriques.json');
 const CITATIONS = path.join(ROOT, 'donnees', 'citations.json');
+const EXTRA = path.join(ROOT, 'donnees', 'jeux-enseignant.json');
 const API = 'https://projets.nsi.xyz/api/public/projects?target=jeux';
 
 const args = new Set(process.argv.slice(2));
@@ -127,11 +128,13 @@ function enrich(project, local) {
     classCode: project.classCode || local?.classCode || '',
     year: project.year || local?.year || '',
     type: project.type || local?.type || 'jeu',
+    section: 'eleves',
     url: hasLocal ? `/jeux/${id}/` : (project.hostedUrl || project.url || null),
     local: hasLocal,
     preview: project.previewUrl || versioned(local?.preview),
     poster: project.posterUrl || versioned(local?.poster),
     son: Boolean(local?.son),
+    multijoueur: Boolean(project.multijoueur || local?.multijoueur),
     order: Number(project.order) || local?.order || 0,
     publishedAt: project.publishedAt || null,
     metrics,
@@ -142,8 +145,52 @@ function enrich(project, local) {
   };
 }
 
+/**
+ * Jeux du prof, classiques portés et projets invités.
+ * Ils sont publiés par ce dépôt (donnees/jeux-enseignant.json), sans passer par
+ * l'API des projets élèves. Aucun code d'accès multijoueur n'est recopié.
+ */
+function enrichExtra(project) {
+  const id = String(project.id || '').replace(/[^a-z0-9-]/gi, '-').toLowerCase();
+  if (!id) throw new Error('Entrée de donnees/jeux-enseignant.json sans identifiant');
+  if (!/^https:\/\//i.test(String(project.url || ''))) {
+    throw new Error(`URL invalide pour ${id} : une URL HTTPS est attendue`);
+  }
+  const poster = versioned(project.poster);
+  return {
+    id,
+    section: project.section === 'portes' ? 'portes' : 'enseignant',
+    title: project.title || 'Jeu sans titre',
+    description: project.description || '',
+    authors: (Array.isArray(project.authors) ? project.authors : []).map(capitalize),
+    classCode: project.classCode || '',
+    year: project.year || '',
+    type: project.type || 'jeu',
+    url: project.url,
+    local: false,
+    preview: project.preview ? versioned(project.preview) : null,
+    poster: poster || null,
+    son: Boolean(project.son),
+    multijoueur: Boolean(project.multijoueur),
+    order: Number(project.order) || 0,
+    publishedAt: null,
+    metrics: project.metrics || null,
+    citations: [],
+  };
+}
+
+function loadExtraProjects() {
+  const extraData = readJson(EXTRA, { projects: [] });
+  const list = Array.isArray(extraData.projects) ? extraData.projects : [];
+  return list.map(enrichExtra);
+}
+
 function assertNoPrivate(projects) {
-  const forbidden = ['depot', 'declarationId', 'editionId', 'lastName', 'login', 'email'];
+  const forbidden = [
+    'depot', 'declarationId', 'editionId', 'lastName', 'login', 'email',
+    'accessCode', 'access_code', 'codeAcces', 'code_acces', 'motDePasse',
+    'password', 'secret', 'token',
+  ];
   const leaked = projects.flatMap((project) => forbidden.filter((key) => key in project).map((key) => `${project.id}.${key}`));
   if (leaked.length) throw new Error(`Champ privé dans le catalogue : ${leaked.join(', ')}`);
 }
@@ -181,7 +228,7 @@ async function fromApi() {
   if (unpublished.length) {
     console.log(`Projets locaux non publiés (${unpublished.length}) : ${unpublished.map((project) => project.id).join(', ')}`);
   }
-  return { projects, source: 'projets.nsi.xyz' };
+  return { projects: [...projects, ...loadExtraProjects()], source: 'projets.nsi.xyz' };
 }
 
 function fromLocal() {
@@ -197,22 +244,28 @@ function fromLocal() {
     order: project.order,
     publishedAt: null,
   }, project));
-  return { projects, source: 'donnees/projets.json' };
+  return { projects: [...projects, ...loadExtraProjects()], source: 'donnees/projets.json' };
 }
+
+const SECTION_ORDER = { eleves: 0, enseignant: 1, portes: 2 };
 
 async function main() {
   const { projects, source } = LOCAL_MODE ? fromLocal() : await fromApi();
   const cleaned = projects
     .filter((project) => project.title)
-    .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, 'fr'));
+    .sort((a, b) => (SECTION_ORDER[a.section] ?? 9) - (SECTION_ORDER[b.section] ?? 9)
+      || a.order - b.order
+      || a.title.localeCompare(b.title, 'fr'));
 
   const ids = new Set();
   for (const project of cleaned) {
     if (ids.has(project.id)) throw new Error(`Identifiant dupliqué : ${project.id}`);
     ids.add(project.id);
-    if (!project.preview) console.warn(`! ${project.id} : aperçu manquant`);
+    if (project.section === 'eleves') {
+      if (!project.preview) console.warn(`! ${project.id} : aperçu manquant`);
+      if (!project.local) console.warn(`! ${project.id} : instance locale absente, lien externe utilisé`);
+    }
     if (!project.poster) console.warn(`! ${project.id} : affiche manquante`);
-    if (!project.local) console.warn(`! ${project.id} : instance locale absente, lien externe utilisé`);
     if (!project.authors.length) console.warn(`! ${project.id} : aucun auteur`);
   }
   assertNoPrivate(cleaned);

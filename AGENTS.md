@@ -1,7 +1,7 @@
 # AGENTS.md — jeux.nsi.xyz
 
 > Instructions permanentes pour les agents IA et les développeurs de ce dépôt.
-> Dernière mise à jour : **22 novembre 2026**.
+> Dernière mise à jour : **18 décembre 2026**.
 > À lire en entier avant la première modification.
 
 ---
@@ -20,6 +20,9 @@ des images génératives de première.
   déploiement de l'élève, aucun Worker Cloudflare.
 - Les **métriques** et les **citations de journal** sont des enrichissements
   locaux, calculés ou relus par le professeur.
+- La page comporte trois groupes : **À toi de jouer** (projets d'élèves publiés,
+  toujours en haut), **Les jeux de l'enseignant** et **Les classiques revisités**
+  (portages). Les deux derniers viennent de `donnees/jeux-enseignant.json`.
 
 ---
 
@@ -65,6 +68,7 @@ jeux.nsi.xyz/
 ├── package.json
 ├── donnees/                  # public, versionné
 │   ├── projets.json          # 23 fiches locales (id, slug, prénom, aperçu…)
+│   ├── jeux-enseignant.json  # jeux du prof, portages, captures, badge multijoueur
 │   ├── metriques.json        # agrégats calculés
 │   └── citations.json        # citations relues
 ├── sources/                  # local, non déployé
@@ -102,25 +106,22 @@ jeux.nsi.xyz/
 
 ---
 
-## 4. État des lieux au 22 novembre 2026
+## 4. État des lieux au 18 décembre 2026
 
 | Élément | État |
 |---|---|
 | Site en production | `https://jeux.nsi.xyz` répond 200 |
-| Données de production | `site/catalogue.json` en mode API, **0 projet publié** |
-| Base `projets.nsi.xyz` | **23 déclarations acceptées**, classe `0NSI-2026` |
-| Publications | **0** : aucune fiche publiée depuis `/enseignant/galerie/jeux` |
+| Données de production | `site/catalogue.json` en mode API, 23 projets élèves publiés |
+| Base `projets.nsi.xyz` | **23 déclarations publiées**, classe `0NSI-2026`, 69 citations |
 | Dépôts élèves | **23 clonés** dans `sources/depots/` |
 | Instances hébergées | **23/23 assemblées** dans `site/jeux/` (~65 Mo) |
-| Aperçus | **23 refaits** : 21 s ou 42 s, MP4 + JPG (~265 Mo) |
+| Aperçus élèves | **23** : 21 s ou 42 s, MP4 + JPG (~265 Mo) |
+| Jeux du prof / portages | **6 + 3** dans `donnees/jeux-enseignant.json`, captures JPG, sans vidéo |
 | Dépendances | Google Fonts et three.js **vendorisés** ; plus de CDN dans le HTML |
-| Métriques | **23 projets** mesurés dans `donnees/metriques.json` |
+| Métriques | **23 projets élèves** dans `donnees/metriques.json` + métriques des jeux du prof/portages dans `jeux-enseignant.json` (`iStonks` en attente) |
 | Citations | **23 projets** avec 69 citations relues (3 par jeu) dans `donnees/citations.json` |
 
-**Conséquence** : la galerie publique affiche « La galerie se prépare » tant que
-les 23 fiches ne sont pas publiées depuis `projets.nsi.xyz`. C'est un prérequis,
-pas un bug du front. Pour prévisualiser les 23 jeux avant publication :
-`npm run build:local` (ne pas déployer).
+Pour prévisualiser sans publier : `npm run build:local` (ne pas déployer).
 
 ---
 
@@ -134,6 +135,7 @@ scripts/build-catalogue.mjs
   ├─ récupère les projets publiés
   ├─ associe chaque projet à son instance locale (donnees/projets.json)
   ├─ ajoute metriques.json et citations.json
+  ├─ ajoute jeux-enseignant.json (jeux du prof + portages)
   └─ écrit site/catalogue.json
         │
 scripts/assembler-jeux.mjs
@@ -251,6 +253,13 @@ Généré. Champs API + enrichissements :
 Si l'API fournit `previewUrl`, `posterUrl`, `citations` ou `metrics`, le build les
 préfère aux valeurs locales ; le manifeste local reste le repli.
 
+Chaque entrée porte aussi `section` : `eleves`, `enseignant` ou `portes`. Les
+entrées de `donnees/jeux-enseignant.json` ont `local: false`, une `url` HTTPS
+externe (sous-domaine `*.jeux.nsi.xyz` ou `stonks.neuille.xyz`), un `poster` sans
+`preview` vidéo pour l'instant, et éventuellement `multijoueur: true`. Leur
+auteur/classe/année sont `Vincent` / `Enseignant` / `2026-2027` (sauf `Stonks` :
+`Ethan` / `0NSI-2026` / `2026-2027`).
+
 ---
 
 ## 7. Métriques et journal
@@ -259,8 +268,13 @@ préfère aux valeurs locales ; le manifeste local reste le repli.
   `sources/depots/<dépôt>/journal/`.
 - `prompts` compte les échanges **non triviaux** : « ok », « continue », « merci »,
   les messages d'un ou deux mots trop courts sont ignorés.
-- Si `prompts < 42`, le front affiche « moins de 42 prompts » (clin d'œil à
-  `42.nsi.xyz`, et protection des élèves qui ont fait peu d'échanges).
+- Si `prompts < 42`, le front affiche « moins de 42 prompts » pour un projet
+  d'élève (clin d'œil à `42.nsi.xyz`, et protection des élèves qui ont fait peu
+  d'échanges). Pour les jeux du prof et les portages, le compte exact est affiché.
+- Les métriques des jeux du prof/portages sont dans `donnees/jeux-enseignant.json` :
+  prompts comptés sur leurs sessions de développement avec le même filtre de
+  messages triviaux ; lignes mesurées sur leurs sources hors dépendances, builds,
+  tests, assets et `upstream/` (QuakeJS).
 - `jours`, `first`, `last` et `activity` viennent des dates du journal.
 - Les lignes et le poids du code excluent `vendor/`, `dist/`, `node_modules/`,
   les fichiers minifiés et les lignes de données de plus de 5 000 caractères.
@@ -268,6 +282,9 @@ préfère aux valeurs locales ; le manifeste local reste le repli.
 - **Ne jamais publier un prompt brut sans relecture** : utiliser
   `sources/citations-proposees.json`, puis recopier les citations validées dans
   `donnees/citations.json`.
+- **Ne jamais publier de code d'accès multijoueur** : pas de `ACCESS_CODE`, de
+  `.env` ni de `/etc/jeux/*.env` dans `donnees/jeux-enseignant.json`, le catalogue
+  ou le site. Seul le booléen `multijoueur` (badge) est public.
 
 ---
 
@@ -281,6 +298,9 @@ préfère aux valeurs locales ; le manifeste local reste le repli.
 - Ne pas retirer ce préfixe sans tester les 23 jeux.
 - Les dépendances Google Fonts et three.js sont vendorisées dans
   `site/jeux/_vendor/`. Ne pas réintroduire de CDN dans le HTML.
+- Les jeux du prof et les portages sont hébergés sur leurs propres sous-domaines
+  (`*.jeux.nsi.xyz`, `stonks.neuille.xyz`) ; ils ne sont pas copiés dans
+  `site/jeux/`. Leurs captures sont dans `site/media/apercus/` (Git LFS).
 - Aetherclash n'appelle plus `/api/health` : il utilise PeerJS pour le
   multijoueur. Arène tactique utilise un broker MQTT public. Le solo ne dépend
   d'aucun Worker Cloudflare ; le multijoueur dépend de services tiers.
@@ -355,12 +375,14 @@ Ne jamais déployer un catalogue `mode: "local"`.
 
 ### Reste à faire
 
-1. **Publier les 23 projets** depuis `/enseignant/galerie/jeux`.
-2. Vérifier l'export API (`count = 23`) puis déployer.
-3. Tester la GitHub Action `publish-jeux` en production.
-4. Ajouter une page détail par jeu si nécessaire.
-5. Ajouter des filtres année/classe/type.
-6. Documenter les licences des musiques et modèles 3D.
+1. **Publier les 23 projets** depuis `/enseignant/galerie/jeux`. *(fait)*
+2. Vérifier l'export API (`count = 23`) puis déployer. *(fait)*
+3. Tester la GitHub Action `publish-jeux` en production. *(fait)*
+4. Ajouter les jeux de l'enseignant, les portages et les captures. *(fait)*
+5. Ajouter une page détail par jeu si nécessaire.
+6. Ajouter des filtres année/classe/type.
+7. Documenter les licences des musiques et modèles 3D.
+8. Ajouter les vidéos des jeux de l'enseignant et les métriques de `iStonks` quand elles arrivent.
 
 ---
 

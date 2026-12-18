@@ -1,0 +1,226 @@
+{
+  "version": 1,
+  "note": "Jeux de l'enseignant, classiques portés et projet invité, affichés dans la galerie en complément des projets publiés depuis projets.nsi.xyz. Les codes d'accès multijoueur ne sont jamais recopiés ici.",
+  "projects": [
+    {
+      "id": "avignon-karts",
+      "section": "enseignant",
+      "title": "Avignon Karts — Le 42ᵉ Tour",
+      "description": "Course de karts arcade en 3D autour des monuments d'Avignon : vue cockpit, bonus, zones de danger et jusqu'à 25 karts en multijoueur.",
+      "authors": ["Vincent"],
+      "classCode": "Enseignant",
+      "year": "2026-2027",
+      "type": "jeu",
+      "url": "https://avignon-karts.jeux.nsi.xyz/",
+      "poster": "media/apercus/avignon-karts.jpg",
+      "multijoueur": true,
+      "order": 1,
+      "metrics": {
+        "prompts": 7,
+        "days": 1,
+        "first": "2026-12-16",
+        "last": "2026-12-16",
+        "activity": [{ "date": "2026-12-16", "count": 7 }],
+        "codeLines": 13648,
+        "codeBytes": 479080,
+        "codeFiles": 39
+      }
+    },
+    {
+      "id": "bumper-balls",
+      "section": "enseignant",
+      "title": "Bumper Balls — Roi de la colline",
+      "description": "Arène 3D en apesanteur : éjecte tes adversaires hors de la plateforme et reste dans la colline pour marquer le plus de points.",
+      "authors": ["Vincent"],
+      "classCode": "Enseignant",
+      "year": "2026-2027",
+      "type": "jeu",
+      "url": "https://bumper-balls.jeux.nsi.xyz/",
+      "poster": "media/apercus/bumper-balls.jpg",
+      "multijoueur": true,
+      "order": 2,
+      "metrics": {
+        "prompts": 11,
+        "days": 1,
+        "first": "2026-12-16",
+        "last": "2026-12-16",
+        "activity": [{ "date": "2026-12-16", "count": 11 }],
+        "codeLines": 9657,
+        "codeBytes": 330114,
+        "codeFiles": 43
+      }
+    },
+    {
+      "id": "fall-guys",
+      "section": "enseignant",
+      "title": "Hexa Chute",
+      "description": "Arène 3D à 5 étages de dalles hexagonales qui s'effondrent sous tes pas : 8 manches et un seul survivant.",
+      "authors": ["Vincent"],
+      "classCode": "Enseignant",
+      "year": "2026-2027",
+      "type": "jeu",
+      "url": "https://fall-guys.jeux.nsi.xyz/",
+      "poster": "media/apercus/fall-guys.jpg",
+      "multijoueur": true,
+      "order": 3,
+      "metrics": {
+        "prompts": 10,
+        "days": 1,
+        "first": "2026-12-16",
+        "last": "2026-12-16",
+        "activity": [{ "date": "2026-12-16", "count": 10 }],
+        "codeLines": 8469,
+        "codeBytes": 286969,
+        "codeFiles": 38
+      }
+    },
+    {
+      "id": "paintball-3d",
+      "section": "enseignant",
+      "title": "Paintball 3D — Noël au village",
+      "description": "FPS arcade dans un village de Noël : billes de peinture physiques, cadeaux bonus et mêlée générale de 4 minutes.",
+      "authors": ["Vincent"],
+      "classCode": "Enseignant",
+      "year": "2026-2027",
+      "type": "jeu",
+      "url": "https://paintball-3d.jeux.nsi.xyz/",
+      "poster": "media/apercus/paintball-3d.jpg",
+      "multijoueur": true,
+      "order": 4,
+      "metrics": {
+        "prompts": 9,
+        "days": 1,
+        "first": "2026-12-16",
+        "last": "2026-12-16",
+        "activity": [{ "date": "2026-12-16", "count": 9 }],
+        "codeLines": 14716,
+        "codeBytes": 496449,
+        "codeFiles": 42
+      }
+    },
+    {
+      "id": "orbis",
+      "section": "enseignant",
+      "title": "ORBIS — Civilisations tactiles",
+      "description": "Jeu de stratégie 4X tour par tour pour tablettes : explorez une carte hexagonale, fondez des villes et développez votre empire.",
+      "authors": ["Vincent"],
+      "classCode": "Enseignant",
+      "year": "2026-2027",
+      "type": "jeu",
+      "url": "https://orbis.jeux.nsi.xyz/",
+      "poster": "media/apercus/orbis.jpg",
+      "order": 5,
+      "metrics": {
+        "prompts": 38,
+        "days": 5,
+        "first": "2026-10-20",
+        "last": "2026-10-26",
+        "activity": [
+          { "date": "2026-10-20", "count": 2 },
+          { "date": "2026-10-21", "count": 9 },
+          { "date": "2026-10-24", "count": 1 },
+          { "date": "2026-10-25", "count": 1 },
+          { "date": "2026-10-26", "count": 25 }
+        ],
+        "codeLines": 11672,
+        "codeBytes": 394864,
+        "codeFiles": 30
+      }
+    },
+    {
+      "id": "stonks",
+      "section": "enseignant",
+      "title": "iStonks",
+      "description": "La bourse entre potes : trade, paris et casino avec 100 000 $ fictifs, des prix réels en direct et un classement entre amis.",
+      "authors": ["Ethan"],
+      "classCode": "0NSI-2026",
+      "year": "2026-2027",
+      "type": "jeu",
+      "url": "https://stonks.neuille.xyz/",
+      "poster": "media/apercus/stonks.jpg",
+      "order": 6,
+      "metrics": null
+    },
+    {
+      "id": "riposte",
+      "section": "portes",
+      "title": "Riposte: Frontline",
+      "description": "FPS de tir rapide jouable dans le navigateur, en pair-à-pair WebRTC avec un code de salon : portage du jeu Riposte: Frontline 5.6.0.",
+      "authors": ["Vincent"],
+      "classCode": "Enseignant",
+      "year": "2026-2027",
+      "type": "jeu",
+      "url": "https://riposte.jeux.nsi.xyz/",
+      "poster": "media/apercus/riposte.jpg",
+      "multijoueur": true,
+      "order": 1,
+      "metrics": {
+        "prompts": 14,
+        "days": 2,
+        "first": "2026-12-16",
+        "last": "2026-12-17",
+        "activity": [
+          { "date": "2026-12-16", "count": 10 },
+          { "date": "2026-12-17", "count": 4 }
+        ],
+        "codeLines": 57747,
+        "codeBytes": 4733423,
+        "codeFiles": 157
+      }
+    },
+    {
+      "id": "openfront",
+      "section": "portes",
+      "title": "OpenFront",
+      "description": "Stratégie en temps réel inspirée de Risk : étends ton territoire, bâtis ton armée et forme des alliances. Portage auto-hébergé d'OpenFront.io.",
+      "authors": ["Vincent"],
+      "classCode": "Enseignant",
+      "year": "2026-2027",
+      "type": "jeu",
+      "url": "https://openfront.jeux.nsi.xyz/",
+      "poster": "media/apercus/openfront.jpg",
+      "multijoueur": true,
+      "order": 2,
+      "metrics": {
+        "prompts": 4,
+        "days": 2,
+        "first": "2026-12-16",
+        "last": "2026-12-17",
+        "activity": [
+          { "date": "2026-12-16", "count": 2 },
+          { "date": "2026-12-17", "count": 2 }
+        ],
+        "codeLines": 295424,
+        "codeBytes": 11002944,
+        "codeFiles": 1071
+      }
+    },
+    {
+      "id": "quakejs",
+      "section": "portes",
+      "title": "QuakeJS — Quake III Arena (démo)",
+      "description": "Le FPS culte de Quake III Arena dans le navigateur : démo solo contre des bots ou multijoueur. Portage de QuakeJS / ioquake3.",
+      "authors": ["Vincent"],
+      "classCode": "Enseignant",
+      "year": "2026-2027",
+      "type": "jeu",
+      "url": "https://quakejs.jeux.nsi.xyz/",
+      "poster": "media/apercus/quakejs.jpg",
+      "multijoueur": true,
+      "order": 3,
+      "metrics": {
+        "prompts": 6,
+        "days": 2,
+        "first": "2026-12-17",
+        "last": "2026-12-18",
+        "activity": [
+          { "date": "2026-12-17", "count": 4 },
+          { "date": "2026-12-18", "count": 2 }
+        ],
+        "codeLines": 3280,
+        "codeBytes": 128642,
+        "codeFiles": 24
+      }
+    }
+  ]
+}

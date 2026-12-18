@@ -7,8 +7,16 @@ const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const ARROW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>';
 
 // La liste des jeux est dans catalogue.json, généré depuis l'API
-// projets.nsi.xyz et enrichi localement (aperçu, métriques, citations).
+// projets.nsi.xyz et enrichi localement (aperçu, métriques, citations) et
+// complété par les jeux de l'enseignant et les classiques portés.
 let PROJECTS = [];
+const GROUPS = {
+  eleves: { root: $('#sec-eleves'), grid: $('#grid'), count: $('#count') },
+  enseignant: { root: $('#sec-enseignant'), grid: $('#grid-enseignant'), count: $('#count-enseignant') },
+  portes: { root: $('#sec-portes'), grid: $('#grid-portes'), count: $('#count-portes') },
+};
+const gallery = $('#galerie'), toastEl = $('#toast');
+const sectionOf = p => (p.section === 'enseignant' || p.section === 'portes') ? p.section : 'eleves';
 
 /* ---------- son des aperçus ---------- */
 const SPK_ON = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8v4h3l4 3.5v-11L6 8z" fill="currentColor"/><path d="M13 7.5a3.5 3.5 0 0 1 0 5M15.3 5.2a6.8 6.8 0 0 1 0 9.6"/></svg>';
@@ -28,8 +36,8 @@ function setSound(on) {
   // ce clic est un geste de l'utilisateur : on peut rallumer le son des vidéos en cours
   const playing = [];
   if (hot && $('video', hot)) playing.push([$('video', hot), PROJECTS[+hot.dataset.i]]);
-  if (!viewer.hidden) playing.push([vv, viewing]);
-  if (!draw.hidden && draw.classList.contains('revealed')) playing.push([dv, PROJECTS[pick]]);
+  if (!viewer.hidden && viewing && viewing.preview) playing.push([vv, viewing]);
+  if (!draw.hidden && draw.classList.contains('revealed') && PROJECTS[pick]?.preview) playing.push([dv, PROJECTS[pick]]);
   for (const [v, p] of playing) { v.muted = !(on && p && p.son); if (v.paused) v.play().catch(() => {}); }
   syncSoundUI();
 }
@@ -43,7 +51,7 @@ function syncSoundUI() {
     b.title = sound ? 'Couper le son des aperçus' : 'Activer le son des aperçus';
   });
   const note = $('#viewer-note');
-  if (note && viewing) note.textContent = !viewing.son ? 'Aperçu vidéo · ce jeu n’a pas de son' : sound ? 'Aperçu vidéo avec le son' : 'Aperçu vidéo · son coupé';
+  if (note && viewing) note.textContent = !viewing.preview ? 'Capture d’écran' : !viewing.son ? 'Aperçu vidéo · ce jeu n’a pas de son' : sound ? 'Aperçu vidéo avec le son' : 'Aperçu vidéo · son coupé';
 }
 document.addEventListener('click', e => { if (e.target.closest('[data-sound]')) setSound(!sound); });
 
@@ -59,7 +67,6 @@ function sprite(title) {
   return `<svg viewBox="0 0 7 7" fill="currentColor" aria-hidden="true">${r}</svg>`;
 }
 
-const grid = $('#grid'), toastEl = $('#toast');
 let query = '', toastT, FLOOR = 42;
 const say = m => { toastEl.textContent = m; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 2400); };
 const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
@@ -77,42 +84,83 @@ const fmtDate = value => {
   const date = new Date(`${value}T12:00:00`);
   return Number.isNaN(date.getTime()) ? value : shortDate.format(date);
 };
-const promptLabel = n => Number(n) < FLOOR ? `moins de ${FLOOR} prompts` : `${fmtNum(n)} prompts`;
+// Le seuil « moins de 42 prompts » protège les projets d'élèves ; pour les jeux du prof et les portages, on affiche le compte exact.
+const promptLabel = p => {
+  const n = Number(p.metrics?.prompts ?? 0);
+  if (sectionOf(p) === 'eleves' && n < FLOOR) return `moins de ${FLOOR} prompts`;
+  return `${fmtNum(n)} prompt${n > 1 ? 's' : ''}`;
+};
 const daysLabel = n => `${fmtNum(n)} jour${Number(n) > 1 ? 's' : ''}`;
 const statsLine = p => {
   if (!p.metrics) return '';
-  return `${promptLabel(p.metrics.prompts)} · ${fmtNum(p.metrics.codeLines)} lignes · ${daysLabel(p.metrics.days)}`;
+  const parts = [promptLabel(p)];
+  if (p.metrics.codeLines != null) parts.push(`${fmtNum(p.metrics.codeLines)} lignes`);
+  if (p.metrics.days != null) parts.push(daysLabel(p.metrics.days));
+  return parts.join(' · ');
 };
 
-function visible() {
-  const q = norm(query);
-  return PROJECTS.filter(p => !q || norm([p.title, p.description, ...(p.authors || [])].join(' ')).includes(q));
+function cardHTML(p, k) {
+  const i = PROJECTS.indexOf(p);
+  const multi = p.multijoueur ? '<span class="card__multi">Multijoueur</span>' : '';
+  let cover;
+  if (p.preview) {
+    cover = `<button class="card__cover card__cover--vid" type="button" aria-label="Agrandir l’aperçu de ${esc(p.title)}"><video muted loop playsinline preload="none" tabindex="-1" poster="${esc(p.poster)}" src="${esc(p.preview)}"></video><span class="card__badge" aria-hidden="true"><b>▶</b>Aperçu${p.son ? `<i class="card__spk">${SPK_ON}</i>` : ''}</span>${multi}<i class="card__bar" aria-hidden="true"></i></button>`;
+  } else if (p.poster) {
+    cover = `<button class="card__cover card__cover--img" type="button" aria-label="Agrandir la capture de ${esc(p.title)}"><img src="${esc(p.poster)}" alt="" loading="lazy" decoding="async">${multi}</button>`;
+  } else {
+    cover = `<div class="card__cover">${sprite(p.title)}${multi}</div>`;
+  }
+  const meta = [Array.isArray(p.authors) ? p.authors.join(', ') : '', p.classCode, p.year].filter(Boolean).join(' · ');
+  const stats = [];
+  if (p.metrics) {
+    stats.push(`<span><b>${esc(promptLabel(p))}</b></span>`);
+    if (p.metrics.codeLines != null) stats.push(`<span><b>${fmtNum(p.metrics.codeLines)}</b> lignes</span>`);
+  }
+  return `<article class="card rv" data-i="${i}" style="--d:${Math.min(k, 8) + 2}"><div class="card__in">${cover}
+    <div class="card__body"><h3 class="card__title"><span>${esc(p.title)}</span></h3><p class="card__desc">${esc(p.description)}</p>${stats.length ? `<p class="card__stats">${stats.join('<span class="card__dot" aria-hidden="true">·</span>')}</p>` : ''}${meta ? `<p class="card__meta">${esc(meta)}</p>` : ''}</div>
+    <div class="card__act"><a class="btn btn--main btn--sm" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer"><span class="btn__bg"></span>Jouer<span class="sr"> à ${esc(p.title)}</span><span class="btn__ic" aria-hidden="true">${ARROW}${ARROW}</span></a><span class="card__host">${esc(p.local ? 'jeux.nsi.xyz' : host(p.url))}</span></div></div></article>`;
 }
+
 function render() {
   cool();
+  for (const [key, g] of Object.entries(GROUPS)) {
+    g.count.textContent = PROJECTS.filter(p => sectionOf(p) === key).length;
+  }
   if (!PROJECTS.length) {
     $('#sub').textContent = 'La galerie ouvrira dès que les premiers projets seront publiés.';
-    grid.innerHTML = '<p class="empty">La galerie se prépare. Les jeux publiés par le professeur apparaîtront ici.</p>';
+    GROUPS.eleves.root.hidden = false;
+    GROUPS.eleves.grid.innerHTML = '<p class="empty">La galerie se prépare. Les jeux publiés par le professeur apparaîtront ici.</p>';
+    GROUPS.enseignant.root.hidden = true;
+    GROUPS.portes.root.hidden = true;
+    $('#empty-all').hidden = true;
     return;
   }
-  const list = visible();
-  $('#sub').textContent = list.length === PROJECTS.length ? (fine ? 'Survole une carte pour voir le jeu tourner, ou tente ta chance.' : 'Touche une vignette pour voir le jeu tourner, ou tente ta chance.') : `${list.length} jeu${list.length > 1 ? 'x' : ''} sur ${PROJECTS.length}.`;
-  if (!list.length) { grid.innerHTML = '<p class="empty">Aucun jeu ne correspond. Essaie un autre mot-clé.</p>'; return; }
-  grid.innerHTML = list.map((p, k) => {
-    const i = PROJECTS.indexOf(p);
-    const cover = p.preview
-      ? `<button class="card__cover card__cover--vid" type="button" aria-label="Agrandir l’aperçu de ${esc(p.title)}"><video muted loop playsinline preload="none" tabindex="-1" poster="${esc(p.poster)}" src="${esc(p.preview)}"></video><span class="card__badge" aria-hidden="true"><b>▶</b>Aperçu${p.son ? `<i class="card__spk">${SPK_ON}</i>` : ''}</span><i class="card__bar" aria-hidden="true"></i></button>`
-      : `<div class="card__cover">${sprite(p.title)}</div>`;
-    const meta = [Array.isArray(p.authors) ? p.authors.join(', ') : '', p.classCode, p.year].filter(Boolean).join(' · ');
-    const stats = [];
-    if (p.metrics) {
-      stats.push(`<span><b>${esc(promptLabel(p.metrics.prompts))}</b></span>`);
-      stats.push(`<span><b>${fmtNum(p.metrics.codeLines)}</b> lignes</span>`);
+  const q = norm(query);
+  const match = p => !q || norm([p.title, p.description, ...(p.authors || [])].join(' ')).includes(q);
+  const visibleAll = PROJECTS.filter(match);
+  $('#sub').textContent = visibleAll.length === PROJECTS.length
+    ? (fine ? 'Survole une carte pour voir le jeu tourner, ou tente ta chance.' : 'Touche une vignette pour voir le jeu tourner, ou tente ta chance.')
+    : `${visibleAll.length} jeu${visibleAll.length > 1 ? 'x' : ''} sur ${PROJECTS.length}.`;
+  if (!visibleAll.length) {
+    GROUPS.eleves.root.hidden = true;
+    GROUPS.enseignant.root.hidden = true;
+    GROUPS.portes.root.hidden = true;
+    $('#empty-all').hidden = false;
+    return;
+  }
+  $('#empty-all').hidden = true;
+  for (const [key, g] of Object.entries(GROUPS)) {
+    const list = visibleAll.filter(p => sectionOf(p) === key);
+    if (key === 'eleves') {
+      g.root.hidden = false;
+      g.grid.innerHTML = list.length
+        ? list.map(cardHTML).join('')
+        : `<p class="empty">${q ? 'Aucun jeu d’élève ne correspond à cette recherche.' : 'Les jeux des élèves arrivent bientôt.'}</p>`;
+    } else {
+      g.root.hidden = !list.length;
+      g.grid.innerHTML = list.map(cardHTML).join('');
     }
-    return `<article class="card rv" data-i="${i}" style="--d:${Math.min(k, 8) + 2}"><div class="card__in">${cover}
-      <div class="card__body"><h3 class="card__title"><span>${esc(p.title)}</span></h3><p class="card__desc">${esc(p.description)}</p>${stats.length ? `<p class="card__stats">${stats.join('<span class="card__dot" aria-hidden="true">·</span>')}</p>` : ''}${meta ? `<p class="card__meta">${esc(meta)}</p>` : ''}</div>
-      <div class="card__act"><a class="btn btn--main btn--sm" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer"><span class="btn__bg"></span>Jouer<span class="sr"> à ${esc(p.title)}</span><span class="btn__ic" aria-hidden="true">${ARROW}${ARROW}</span></a><span class="card__host">${esc(p.local ? 'jeux.nsi.xyz' : host(p.url))}</span></div></div></article>`;
-  }).join('');
+  }
 }
 
 /* ---------- carte mise en avant : survol, focus ou tirage ---------- */
@@ -126,7 +174,9 @@ function track() {
 function heat(card) {
   if (hot === card) return;
   cool(); hot = card;
-  grid.classList.add('has-hot'); card.classList.add('is-hot');
+  const g = card.closest('.grid');
+  if (g) g.classList.add('has-hot');
+  card.classList.add('is-hot');
   const v = $('video', card);
   if (v && !reduce) { try { v.currentTime = 0; } catch (e) {} playVideo(v, PROJECTS[+card.dataset.i]); }
   if (!raf) raf = requestAnimationFrame(track);
@@ -135,14 +185,14 @@ function cool() {
   if (!hot) return;
   const v = $('video', hot); if (v) v.pause();
   hot.classList.remove('is-hot', 'is-picked'); hot.style.removeProperty('--p');
-  hot = null; grid.classList.remove('has-hot');
+  hot = null; $$('.grid').forEach(g => g.classList.remove('has-hot'));
 }
 if (fine) {
-  grid.addEventListener('pointerover', e => { if (Date.now() < lockUntil) return; const c = e.target.closest('.card'); if (c) heat(c); });
-  grid.addEventListener('pointerout', e => { if (Date.now() < lockUntil) return; const to = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest('.card') : null; if (!to || !grid.contains(to)) cool(); });
+  gallery.addEventListener('pointerover', e => { if (Date.now() < lockUntil) return; const c = e.target.closest('.card'); if (c) heat(c); });
+  gallery.addEventListener('pointerout', e => { if (Date.now() < lockUntil) return; const to = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest('.card') : null; if (!to) cool(); });
 }
-grid.addEventListener('focusin', e => { const c = e.target.closest('.card'); if (c && e.target.matches(':focus-visible')) heat(c); });
-grid.addEventListener('focusout', e => { if (!grid.contains(e.relatedTarget)) cool(); });
+gallery.addEventListener('focusin', e => { const c = e.target.closest('.card'); if (c && e.target.matches(':focus-visible')) heat(c); });
+gallery.addEventListener('focusout', e => { if (!gallery.contains(e.relatedTarget)) cool(); });
 
 // bulle qui suit le curseur au-dessus des aperçus.
 // On teste la zone de la vignette sur la carte immobile (pas sur la vignette qui se soulève),
@@ -158,7 +208,7 @@ function follow(t) {
 }
 function overCover(e) {
   const card = e.target.closest ? e.target.closest('.card') : null;
-  if (!card || !grid.contains(card)) return false;
+  if (!card || !gallery.contains(card)) return false;
   const cov = $('.card__cover--vid', card); if (!cov) return false;
   const top = card.getBoundingClientRect().top + cov.offsetTop;
   return e.clientY >= top && e.clientY <= top + cov.offsetHeight;
@@ -212,18 +262,18 @@ addEventListener('keydown', e => {
 });
 
 // aperçu en grand : un appui suffit, donc la lecture marche aussi sur téléphone
-const viewer = $('#viewer'), vv = $('#viewer-video');
+const viewer = $('#viewer'), vv = $('#viewer-video'), vi = $('#viewer-img');
 let viewing = null;
 function viewerStats(p) {
   const box = $('#viewer-stats'), journal = $('#viewer-journal'), quotes = $('#viewer-quotes');
   const rows = [];
   if (p.metrics) {
-    rows.push(['Prompts', promptLabel(p.metrics.prompts)]);
-    rows.push(['Jours de travail', daysLabel(p.metrics.days)]);
+    if (p.metrics.prompts != null) rows.push(['Prompts', promptLabel(p)]);
+    if (p.metrics.days != null) rows.push(['Jours de travail', daysLabel(p.metrics.days)]);
     if (p.metrics.first && p.metrics.last) rows.push(['Période', `${fmtDate(p.metrics.first)} → ${fmtDate(p.metrics.last)}`]);
-    rows.push(['Lignes de code', fmtNum(p.metrics.codeLines)]);
-    rows.push(['Poids du code', fmtBytes(p.metrics.codeBytes)]);
-    rows.push(['Poids du jeu', fmtBytes(p.metrics.gameBytes)]);
+    if (p.metrics.codeLines != null) rows.push(['Lignes de code', fmtNum(p.metrics.codeLines)]);
+    if (p.metrics.codeBytes != null) rows.push(['Poids du code', fmtBytes(p.metrics.codeBytes)]);
+    if (p.metrics.gameBytes != null) rows.push(['Poids du jeu', fmtBytes(p.metrics.gameBytes)]);
   }
   box.innerHTML = rows.map(([label, value]) => `<div class="viewer__stat"><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('');
   box.hidden = !rows.length;
@@ -235,29 +285,52 @@ function viewerStats(p) {
 }
 function openViewer(p) {
   hideBubble(true); cool();
-  viewing = p; syncSoundUI();
-  vv.poster = p.poster; vv.src = p.preview; playVideo(vv, p);
-  $('#viewer-title').textContent = p.title;
+  viewing = p;
   const meta = [Array.isArray(p.authors) ? p.authors.join(', ') : '', p.classCode, p.year].filter(Boolean).join(' · ');
-  $('#viewer-meta').textContent = meta;
+  $('#viewer-title').textContent = p.title;
+  $('#viewer-meta').textContent = p.multijoueur ? `${meta}${meta ? ' · ' : ''}Multijoueur` : meta;
   $('#viewer-go').href = p.url;
+  const hasVideo = Boolean(p.preview);
+  vv.hidden = !hasVideo; vi.hidden = hasVideo;
+  if (hasVideo) {
+    vi.removeAttribute('src'); vi.alt = '';
+    vv.poster = p.poster || ''; vv.src = p.preview; playVideo(vv, p);
+  } else {
+    vv.pause(); vv.removeAttribute('src'); vv.removeAttribute('poster');
+    try { vv.load(); } catch (e) {}
+    vi.src = p.poster || ''; vi.alt = `Capture d’écran de ${p.title}`;
+  }
+  syncSoundUI();
   viewerStats(p);
   openModal(viewer);
 }
-grid.addEventListener('click', e => { const c = e.target.closest('.card__cover--vid'); if (c) openViewer(PROJECTS[+c.closest('.card').dataset.i]); });
+gallery.addEventListener('click', e => {
+  const c = e.target.closest('.card__cover--vid, .card__cover--img');
+  if (c) openViewer(PROJECTS[+c.closest('.card').dataset.i]);
+});
 
 /* ---------- jeu au hasard ---------- */
-const draw = $('#draw'), reel = $('#reel'), list = $('#reel-list'), dv = $('#draw-video');
+const draw = $('#draw'), reel = $('#reel'), list = $('#reel-list'), dv = $('#draw-video'), dImg = $('#draw-img');
 let pick = -1, spin = [];
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 function startDraw() {
   if (!PROJECTS.length) { say('Aucun jeu publié pour l’instant.'); return; }
-  const pool = PROJECTS.map((_, i) => i).filter(i => PROJECTS[i].preview);
+  const pool = PROJECTS.map((_, i) => i).filter(i => PROJECTS[i].preview || PROJECTS[i].poster);
   if (!pool.length) { say('Aucun aperçu disponible pour l’instant.'); return; }
   let i; do { i = pool[Math.floor(Math.random() * pool.length)]; } while (pool.length > 1 && i === pick);
   pick = i; const p = PROJECTS[i];
-  // la vidéo démarre tout de suite, pendant le clic : le téléphone accepte alors de la lire
-  dv.poster = p.poster; dv.src = p.preview; playVideo(dv, p, false); syncSoundUI();
+  const hasVideo = Boolean(p.preview);
+  dv.hidden = !hasVideo; dImg.hidden = hasVideo;
+  if (hasVideo) {
+    // la vidéo démarre tout de suite, pendant le clic : le téléphone accepte alors de la lire
+    dImg.removeAttribute('src'); dImg.alt = '';
+    dv.poster = p.poster || ''; dv.src = p.preview; playVideo(dv, p, false);
+  } else {
+    dv.pause(); dv.removeAttribute('src'); dv.removeAttribute('poster');
+    try { dv.load(); } catch (e) {}
+    dImg.src = p.poster || ''; dImg.alt = `Capture de ${p.title}`;
+  }
+  syncSoundUI();
   $('#draw-desc').textContent = p.description; $('#draw-go').href = p.url;
   $('#draw-stats').textContent = statsLine(p);
   const others = shuffle(PROJECTS.filter((_, k) => k !== i)).map(x => x.title);
@@ -274,8 +347,7 @@ function startDraw() {
   spin[0].onfinish = () => reveal(p);
 }
 function reveal(p) {
-  try { dv.currentTime = 0; } catch (e) {}
-  playVideo(dv, p);
+  if (p.preview) { try { dv.currentTime = 0; } catch (e) {} playVideo(dv, p); }
   draw.classList.add('revealed');
   $('#draw-status').textContent = p.title + ', à toi de jouer !';
   confetti();
@@ -298,8 +370,8 @@ function confetti() {
   }
 }
 function spotlight(i) {
-  let card = $(`.card[data-i="${i}"]`, grid);
-  if (!card) { query = ''; $('#search').value = ''; render(); card = $(`.card[data-i="${i}"]`, grid); }
+  let card = $(`.card[data-i="${i}"]`, gallery);
+  if (!card) { query = ''; $('#search').value = ''; render(); card = $(`.card[data-i="${i}"]`, gallery); }
   if (!card) return;
   card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
   lockUntil = Date.now() + 6000;
@@ -321,12 +393,20 @@ async function load() {
     if (data.mode === 'local') say('Prévisualisation locale — catalogue non publié');
     PROJECTS = (data.projects || []).filter(p => p && p.title && p.url);
   } catch (e) {
-    grid.innerHTML = '<p class="empty">La liste des jeux n’a pas pu être chargée. Recharge la page dans un instant.</p>';
+    GROUPS.eleves.root.hidden = false;
+    GROUPS.eleves.grid.innerHTML = '<p class="empty">La liste des jeux n’a pas pu être chargée. Recharge la page dans un instant.</p>';
+    GROUPS.enseignant.root.hidden = true;
+    GROUPS.portes.root.hidden = true;
     return;
   }
-  $('#count').textContent = PROJECTS.length;
+  const students = PROJECTS.filter(p => sectionOf(p) === 'eleves').length;
+  const enseignants = PROJECTS.filter(p => sectionOf(p) === 'enseignant').length;
+  const portes = PROJECTS.filter(p => sectionOf(p) === 'portes').length;
+  $('#count').textContent = students;
+  $('#count-enseignant').textContent = enseignants;
+  $('#count-portes').textContent = portes;
   $('#fact-count').textContent = PROJECTS.length
-    ? PROJECTS.length + (PROJECTS.length > 1 ? ' jeux publiés' : ' jeu publié')
+    ? `${PROJECTS.length} jeu${PROJECTS.length > 1 ? 'x' : ''} jouable${PROJECTS.length > 1 ? 's' : ''}`
     : 'Aucun jeu publié pour l’instant';
   $$('[data-random]').forEach(b => { b.disabled = !PROJECTS.length; });
   render(); syncSoundUI();

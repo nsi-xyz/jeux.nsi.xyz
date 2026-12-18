@@ -2,14 +2,19 @@
 
 Galerie publique des jeux et applications web des élèves de spécialité NSI
 (terminale), pendant de [`art.nsi.xyz`](https://art.nsi.xyz) pour les images de
-première.
+première. Elle comporte aussi **Les jeux de l'enseignant** et **Les classiques
+revisités** : des jeux du prof et des portages de jeux existants, hébergés sur
+leurs sous-domaines `*.jeux.nsi.xyz`.
 
 - Site **statique** : HTML, CSS et JavaScript natifs, sans framework.
 - Hébergement : **Cloudflare Pages**, projet `jeux-nsi-xyz`, domaine `jeux.nsi.xyz`.
-- **Liste pilotée depuis [`projets.nsi.xyz`](https://projets.nsi.xyz)** : seuls les
+- **Les jeux des élèves** restent en tête de page, dans « À toi de jouer », et
+  sont pilotés depuis [`projets.nsi.xyz`](https://projets.nsi.xyz) : seuls les
   projets publiés depuis `/enseignant/galerie/jeux` apparaissent.
-- Chaque jeu est **hébergé localement** sous `/jeux/<id>/` : il ne dépend ni du
-  déploiement de l'élève, ni d'un Worker Cloudflare.
+- Chaque jeu d'élève est **hébergé localement** sous `/jeux/<id>/` : il ne dépend
+  ni du déploiement de l'élève, ni d'un Worker Cloudflare.
+- Les jeux du prof et les portages sont déclarés dans
+  `donnees/jeux-enseignant.json` et pointent vers leur sous-domaine dédié.
 - **Métriques de fabrication** (prompts non triviaux, jours, lignes de code, poids)
   et **citations de journal** relues par le professeur.
 
@@ -17,9 +22,11 @@ première.
 
 - **23 dépôts** élèves clonés dans `sources/depots/` (ignoré par Git).
 - **23 instances** assemblées dans `site/jeux/` (environ 65 Mo).
-- **23 aperçus** de 21 s ou 42 s dans `site/media/apercus/` (environ 265 Mo).
-- L'API `projets.nsi.xyz` renvoie **0 projet publié** : la galerie affiche « La
-  galerie se prépare » tant que les fiches ne sont pas publiées.
+- **23 projets élèves publiés** sur `projets.nsi.xyz` et **23 aperçus** de 21 s
+  ou 42 s dans `site/media/apercus/` (environ 265 Mo), avec 69 citations relues.
+- **6 jeux de l'enseignant** (dont `iStonks` d'Ethan, en attente de ses métriques)
+  et **3 classiques revisités** (Riposte, OpenFront, QuakeJS), avec captures
+  d'écran, dans `donnees/jeux-enseignant.json`.
 - Pour travailler avant publication : `npm run build:local` (ne pas déployer).
 
 ## Architecture
@@ -33,6 +40,7 @@ scripts/build-catalogue.mjs
   ├─ associe chaque projet à son instance locale (donnees/projets.json)
   ├─ ajoute les métriques (donnees/metriques.json)
   ├─ ajoute les citations (donnees/citations.json)
+  ├─ ajoute les jeux du prof et les portages (donnees/jeux-enseignant.json)
   └─ écrit site/catalogue.json
         │
 scripts/assembler-jeux.mjs
@@ -53,6 +61,7 @@ Aucun appel réseau n'est fait par la galerie au chargement : elle lit uniquemen
 | Chemin | Rôle |
 |---|---|
 | `donnees/projets.json` | Index local : id, slug plateforme, titre, prénom, aperçu, `son` |
+| `donnees/jeux-enseignant.json` | Jeux de l'enseignant, classiques portés, captures, métriques, badge `multijoueur` |
 | `donnees/metriques.json` | Métriques agrégées, générées par `scripts/mesurer-projets.mjs` |
 | `donnees/citations.json` | Citations de journal relues, publiées dans la modale |
 | `sources/depots/` | 23 dépôts privés (ignoré par Git) |
@@ -109,6 +118,36 @@ cd sources/depots/projet-PPCD-E9F3-BPAK && npm ci && npm run build && cd ../../.
 cd sources/depots/projet-KZAW-5J8M-KPFH && node scripts/build-site.js && cd ../../..
 ```
 
+## Jeux de l'enseignant et classiques revisités
+
+La galerie affiche trois groupes :
+
+1. **À toi de jouer** : les 23 projets d'élèves publiés depuis `projets.nsi.xyz`, toujours en haut.
+2. **Les jeux de l'enseignant** : les jeux créés par Vincent (auteur `Vincent`,
+   classe `Enseignant`, année `2026-2027`) : Avignon Karts, Bumper Balls, Hexa
+   Chute, Paintball 3D, ORBIS, ainsi que `iStonks` d'Ethan (`Ethan · 0NSI-2026 ·
+   2026-2027`). Les métriques de `iStonks` seront complétées dès qu'elles seront
+   fournies.
+3. **Les classiques revisités** : les portages auto-hébergés Riposte: Frontline,
+   OpenFront et QuakeJS, également crédités `Vincent · Enseignant · 2026-2027`.
+
+Ces entrées sont déclarées dans `donnees/jeux-enseignant.json` avec une capture
+d'écran dans `site/media/apercus/` (pas de vidéo pour l'instant), leurs métriques
+et un badge **Multijoueur** quand le jeu propose du multi. Les prompts des jeux
+du prof sont comptés à partir de leurs sessions de développement (même filtre de
+messages triviaux que les élèves) ; les lignes sont mesurées sur leurs sources
+(hors dépendances, builds, tests, assets et `upstream/` pour QuakeJS). Pour les
+jeux du prof et les portages, le nombre exact de prompts est affiché même sous 42.
+
+**Ne jamais recopier un code d'accès multijoueur** (`ACCESS_CODE`, `.env`,
+`/etc/jeux/*.env`) dans ce fichier, le catalogue ou le site : seul le badge
+booléen `multijoueur` est public.
+
+Pour modifier un jeu de l'enseignant ou ajouter un portage : éditer
+`donnees/jeux-enseignant.json` (et déposer la capture dans `site/media/apercus/`),
+puis pousser sur `main` et cliquer sur **Déployer la galerie** dans
+`projets.nsi.xyz` ou déclencher l'action `Publication jeux`.
+
 ## Publication
 
 1. Ouvrir `https://projets.nsi.xyz/enseignant/galerie/jeux`.
@@ -162,7 +201,7 @@ privés, puis publiées sous forme d'agrégats.
 
 | Métrique | Définition |
 |---|---|
-| **Prompts** | Échanges non triviaux du journal : les « ok », « continue », « merci », etc. sont ignorés. Si le total est inférieur à 42, la galerie affiche « moins de 42 prompts ». |
+| **Prompts** | Échanges non triviaux du journal : les « ok », « continue », « merci », etc. sont ignorés. Si le total est inférieur à 42 pour un projet d'élève, la galerie affiche « moins de 42 prompts » ; pour les jeux du prof et les portages, le compte exact est affiché. |
 | **Jours de travail** | Nombre de dates distinctes dans le journal. |
 | **Période** | Première et dernière date du journal. |
 | **Lignes de code** | Lignes non vides en HTML/CSS/JS/TS/GLSL, hors `vendor/`, `dist/`, `node_modules/`, fichiers minifiés et lignes de données de plus de 5 000 caractères. |
@@ -194,7 +233,8 @@ La plateforme expose maintenant les mêmes boutons que pour l'art :
 - **Déployer la galerie** : déclenche le même déploiement sans publier.
 
 La GitHub Action `.github/workflows/publish.yml` reconstruit `site/catalogue.json`
-depuis l'API, puis déploie `site/` sur Cloudflare Pages. Elle a besoin de :
+depuis l'API et y ajoute `donnees/jeux-enseignant.json`, puis déploie `site/` sur
+Cloudflare Pages. Elle a besoin de :
 
 - `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID` dans les secrets du dépôt
   `jeux.nsi.xyz` ;
