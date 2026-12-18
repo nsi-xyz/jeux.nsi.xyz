@@ -26,7 +26,9 @@ leurs sous-domaines `*.jeux.nsi.xyz`.
   ou 42 s dans `site/media/apercus/` (environ 265 Mo), avec 69 citations relues.
 - **6 jeux de l'enseignant** (dont `iStonks` d'Ethan : 150 prompts et 42 666 lignes)
   et **3 classiques revisités** (Riposte, OpenFront, QuakeJS), avec captures
-  d'écran, dans `donnees/jeux-enseignant.json`.
+  d'écran et **aperçus vidéo de 21 s** dans `site/media/apercus/`.
+  L'aperçu d'`iStonks` montre sa page d'accueil : le jeu lui-même est derrière
+  une connexion Google.
 - Pour travailler avant publication : `npm run build:local` (ne pas déployer).
 
 ## Architecture
@@ -135,8 +137,9 @@ La galerie affiche trois groupes :
    OpenFront et QuakeJS, également crédités `Vincent · Enseignant · 2026-2027`.
 
 Ces entrées sont déclarées dans `donnees/jeux-enseignant.json` avec une capture
-d'écran dans `site/media/apercus/` (pas de vidéo pour l'instant), leurs métriques
-et un badge **Multijoueur** quand le jeu propose du multi. Les prompts des jeux
+et un aperçu vidéo de 21 s (muet) dans `site/media/apercus/`, leurs métriques
+et un badge **Multijoueur** quand le jeu propose du multi. L'aperçu d'`iStonks`
+ne montre que sa page d'accueil, le jeu nécessitant une connexion Google. Les prompts des jeux
 du prof sont comptés à partir de leurs sessions de développement (même filtre de
 messages triviaux que les élèves) ; les lignes sont mesurées sur leurs sources
 (hors dépendances, builds, tests, assets et `upstream/` pour QuakeJS). Pour les
@@ -147,7 +150,7 @@ jeux du prof et les portages, le nombre exact de prompts est affiché même sous
 booléen `multijoueur` est public.
 
 Pour modifier un jeu de l'enseignant ou ajouter un portage : éditer
-`donnees/jeux-enseignant.json` (et déposer la capture dans `site/media/apercus/`),
+`donnees/jeux-enseignant.json` (et déposer capture + aperçu dans `site/media/apercus/`),
 puis pousser sur `main` et cliquer sur **Déployer la galerie** dans
 `projets.nsi.xyz` ou déclencher l'action `Publication jeux`.
 

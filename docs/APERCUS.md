@@ -1,7 +1,7 @@
 # Charte des aperçus vidéo
 
 > Règles de production des vidéos de la galerie `jeux.nsi.xyz`.
-> Dernière mise à jour : 22 novembre 2026.
+> Dernière mise à jour : 18 décembre 2026 (aperçus des jeux du prof et portages).
 
 ## 1. Résolution
 
@@ -124,3 +124,25 @@ jeu et repéré ses moments forts.
 | Arène Néon | ✅ 42 s, 1440×900, CRF 14, titre + héros + carte + combat + marchand | `arene-neon-42s.mp4` | 11,46 Mo |
 | Ligue 042 | ✅ 42 s, 1440×900, CRF 14, accueil + athlète + 3 points + dunk | `ligue042-42s.mp4` | 6,68 Mo |
 | Da Nang 65’ | ✅ 42 s, 1920×1080, CRF 21, menu + défense + napalm + minigun HH-3 | `danang65-42s.mp4` | 16,48 Mo |
+
+## 8. Jeux de l’enseignant et classiques revisités (18 décembre 2026)
+
+Aperçus **muets**, 1280×720, 25 i/s, H.264 CRF 23, capturés en temps réel avec
+Google Chrome et Playwright (accélération GPU), puis montés par coupes de plans.
+Les noms suivent `<id>-21s.mp4` dans `site/media/apercus/`.
+
+| Jeu | Contenu | Fichier | Durée | Poids |
+|---|---|---|---|---:|
+| Avignon Karts | menu, départ, course dans Avignon | `avignon-karts-21s.mp4` | 20,7 s | 8,2 Mo |
+| Bumper Balls | menu + manches dans la colline | `bumper-balls-21s.mp4` | 21 s | 3,7 Mo |
+| Hexa Chute | menu, compte à rebours, dalles qui cèdent | `fall-guys-21s.mp4` | 21 s | 6,2 Mo |
+| Paintball 3D | menu, village de Noël, tirs, cadeaux | `paintball-3d-21s.mp4` | 20,9 s | 5,0 Mo |
+| ORBIS | titre, expédition, arbre techno, fondation d’Aurore | `orbis-21s.mp4` | 21 s | 0,8 Mo |
+| Riposte: Frontline | menus, salon solo, combat FPS | `riposte-21s.mp4` | 21 s | 6,1 Mo |
+| OpenFront | accueil, modal solo, expansion territoriale | `openfront-21s.mp4` | 21 s | 1,0 Mo |
+| QuakeJS | lanceur, menus, combat dans l’arène Q3DM1 | `quakejs-21s.mp4` | 21 s | 4,9 Mo |
+| iStonks | page d’accueil seulement (jeu derrière connexion Google) | `stonks-21s.mp4` | 21 s | 1,3 Mo |
+
+`son` reste à `false` pour ces neuf aperçus : aucun son n’a été capturé.
+`iStonks` est un léger zoom avant/arrière sur une capture 2× de sa page
+d’accueil ; il faudra un accès au jeu pour filmer de vraies parties.
