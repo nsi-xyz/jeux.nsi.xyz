@@ -138,6 +138,7 @@
       "type": "jeu",
       "url": "https://stonks.neuille.xyz/",
       "poster": "media/apercus/stonks.jpg",
+      "multijoueur": true,
       "order": 6,
       "metrics": {
         "prompts": 150,
