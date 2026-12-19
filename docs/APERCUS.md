@@ -1,7 +1,7 @@
 # Charte des aperçus vidéo
 
 > Règles de production des vidéos de la galerie `jeux.nsi.xyz`.
-> Dernière mise à jour : 18 décembre 2026 (aperçus des jeux du prof et portages).
+> Dernière mise à jour : 19 décembre 2026 (aperçus des jeux du prof et portages, son et déplacements réels).
 
 ## 1. Résolution
 
@@ -125,24 +125,37 @@ jeu et repéré ses moments forts.
 | Ligue 042 | ✅ 42 s, 1440×900, CRF 14, accueil + athlète + 3 points + dunk | `ligue042-42s.mp4` | 6,68 Mo |
 | Da Nang 65’ | ✅ 42 s, 1920×1080, CRF 21, menu + défense + napalm + minigun HH-3 | `danang65-42s.mp4` | 16,48 Mo |
 
-## 8. Jeux de l’enseignant et classiques revisités (18 décembre 2026)
+## 8. Jeux de l’enseignant et classiques revisités (19 décembre 2026)
 
-Aperçus **muets**, 1280×720, 25 i/s, H.264 CRF 23, capturés en temps réel avec
-Google Chrome et Playwright (accélération GPU), puis montés par coupes de plans.
+Aperçus 1280×720, 25 i/s, H.264 CRF 21, AAC 128 kb/s (sauf Hexa Chute, muet),
+capturés en temps réel avec Google Chrome et Playwright (accélération GPU), avec
+le son réel du jeu. Le son est capté dans la page par un `AudioContext` réel
+partagé et un `ScriptProcessorNode` (`scripts/apercus/audiohook-temps-reel.js`),
+puis calé sur l’image grâce à un flash magenta et un bip de 2 kHz placés au début
+de la prise, avant découpe et normalisation (`loudnorm` I=-18, TP=-1,5 dB).
 Les noms suivent `<id>-21s.mp4` dans `site/media/apercus/`.
 
-| Jeu | Contenu | Fichier | Durée | Poids |
-|---|---|---|---|---:|
-| Avignon Karts | menu, départ, course dans Avignon | `avignon-karts-21s.mp4` | 20,7 s | 8,2 Mo |
-| Bumper Balls | menu + manches dans la colline | `bumper-balls-21s.mp4` | 21 s | 3,7 Mo |
-| Hexa Chute | menu, compte à rebours, dalles qui cèdent | `fall-guys-21s.mp4` | 21 s | 6,2 Mo |
-| Paintball 3D | menu, village de Noël, tirs, cadeaux | `paintball-3d-21s.mp4` | 20,9 s | 5,0 Mo |
-| ORBIS | titre, expédition, arbre techno, fondation d’Aurore | `orbis-21s.mp4` | 21 s | 0,8 Mo |
-| Riposte: Frontline | menus, salon solo, combat FPS | `riposte-21s.mp4` | 21 s | 6,1 Mo |
-| OpenFront | accueil, modal solo, expansion territoriale | `openfront-21s.mp4` | 21 s | 1,0 Mo |
-| QuakeJS | lanceur, menus, combat dans l’arène Q3DM1 | `quakejs-21s.mp4` | 21 s | 4,9 Mo |
-| iStonks | page d’accueil seulement (jeu derrière connexion Google) | `stonks-21s.mp4` | 21 s | 1,3 Mo |
+| Jeu | Contenu | Fichier | Durée | Poids | Son |
+|---|---|---|---|---:|---|
+| Avignon Karts | départ et course dans les rues d’Avignon | `avignon-karts-21s.mp4` | 21 s | 11,7 Mo | oui |
+| Bumper Balls | manches dans la colline | `bumper-balls-21s.mp4` | 21 s | 5,7 Mo | oui |
+| Hexa Chute | compte à rebours, dalles qui cèdent | `fall-guys-21s.mp4` | 21 s | 8,5 Mo | non (jeu sans audio) |
+| Paintball 3D | village de Noël, tirs, éliminations, cadeaux | `paintball-3d-21s.mp4` | 21 s | 12,1 Mo | oui |
+| Riposte: Frontline | combat FPS en solo, déplacements et tirs des bots | `riposte-21s.mp4` | 21 s | 12,2 Mo | oui |
+| OpenFront | choix du point de départ, expansion territoriale | `openfront-21s.mp4` | 21 s | 2,0 Mo | oui |
+| QuakeJS | combat dans l’arène Q3DM1 | `quakejs-21s.mp4` | 21 s | 12,5 Mo | oui |
 
-`son` reste à `false` pour ces neuf aperçus : aucun son n’a été capturé.
-`iStonks` est un léger zoom avant/arrière sur une capture 2× de sa page
-d’accueil ; il faudra un accès au jeu pour filmer de vraies parties.
+- `son: true` est renseigné pour les six aperçus qui ont une piste audio :
+  la galerie les démarre toujours muets et affiche le bouton de son.
+- **Hexa Chute** n’a aucun son dans sa version en production (aucun
+  `AudioContext`, aucun fichier audio) : son aperçu reste donc muet et sans
+  bouton de son.
+- **ORBIS** et **iStonks** n’ont plus d’aperçu vidéo : leur entrée conserve
+  seulement `poster` (capture JPG) et `preview` a été retiré.
+- **Paintball 3D** et **Riposte: Frontline** sont joués par l’algorithme des bots
+  du jeu (mêmes entrées que les adversaires) : déplacements, visée et tirs réels.
+- **QuakeJS** est joué avec des déplacements, virages, strafes, sauts et tirs
+  dans l’arène (bot natif côté moteur Quake III non réutilisable en JS).
+- **OpenFront** est capturé avec le son activé : l’application web démarre à
+  volume maître 0 par défaut ; la prise injecte `settings.audio.master = 0.9`
+  et `settings.audio.resetVersion = 1` dans le `localStorage`.

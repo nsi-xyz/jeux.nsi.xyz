@@ -26,9 +26,10 @@ leurs sous-domaines `*.jeux.nsi.xyz`.
   ou 42 s dans `site/media/apercus/` (environ 265 Mo), avec 69 citations relues.
 - **6 jeux de l'enseignant** (dont `iStonks` d'Ethan : 150 prompts et 42 666 lignes)
   et **3 classiques revisités** (Riposte, OpenFront, QuakeJS), avec captures
-  d'écran et **aperçus vidéo de 21 s** dans `site/media/apercus/`.
-  L'aperçu d'`iStonks` montre sa page d'accueil : le jeu lui-même est derrière
-  une connexion Google.
+  d'écran et **sept aperçus vidéo de 21 s** dans `site/media/apercus/`.
+  Six aperçus ont le son du jeu (`son: true`) ; Hexa Chute, dont le jeu n'a pas
+  de son, reste muet. `iStonks` et ORBIS n'ont plus de vidéo, seulement leur
+  capture.
 - Pour travailler avant publication : `npm run build:local` (ne pas déployer).
 
 ## Architecture
@@ -137,10 +138,11 @@ La galerie affiche trois groupes :
    OpenFront et QuakeJS, également crédités `Vincent · Enseignant · 2026-2027`.
 
 Ces entrées sont déclarées dans `donnees/jeux-enseignant.json` avec une capture
-et un aperçu vidéo de 21 s (muet) dans `site/media/apercus/`, leurs métriques
-et un badge **Multijoueur** quand le jeu propose du multi. L'aperçu d'`iStonks`
-ne montre que sa page d'accueil, le jeu nécessitant une connexion Google. Les prompts des jeux
-du prof sont comptés à partir de leurs sessions de développement (même filtre de
+et, sauf pour `iStonks` et ORBIS (image seule), un aperçu vidéo de 21 s dans
+`site/media/apercus/` (son du jeu pour Avignon Karts, Bumper Balls, Paintball 3D,
+Riposte, OpenFront et QuakeJS ; Hexa Chute reste muet car le jeu n'en produit
+pas), leurs métriques et un badge **Multijoueur** quand le jeu propose du multi.
+Les prompts des jeux du prof sont comptés à partir de leurs sessions de développement (même filtre de
 messages triviaux que les élèves) ; les lignes sont mesurées sur leurs sources
 (hors dépendances, builds, tests, assets et `upstream/` pour QuakeJS). Pour les
 jeux du prof et les portages, le nombre exact de prompts est affiché même sous 42.

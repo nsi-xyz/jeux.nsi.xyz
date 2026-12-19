@@ -69,3 +69,23 @@ bouton de son que pour ces jeux.
 
 Sans `STEPS` ni `PLAY`, le pilote clique sur les boutons du type « Jouer », « Commencer »,
 « Facile »…, puis envoie des touches fléchées, espace et clics.
+
+
+## Aperçus des jeux du professeur et des portages
+
+Les aperçus de 21 s des jeux du professeur et des portages (`donnees/jeux-enseignant.json`)
+sont capturés en temps réel avec Chrome (accélération GPU) et Playwright, puis découpés et
+encodés en 1280×720, 25 i/s, H.264 + AAC. Le son est capté dans la page par
+`audiohook-temps-reel.js` : un `AudioContext` réel partagé et un `ScriptProcessorNode`
+copient la sortie du jeu (et des `<audio>`), sans le retard d'un rendu hors ligne sur les
+jeux à grosse chaîne audio. Un flash magenta et un bip de 2 kHz au début de la prise
+servent à recaler l'audio et la vidéo avant la découpe de 21 s ; le son est normalisé avec
+`loudnorm` (I=-18, TP=-1,5 dB).
+
+- **Paintball 3D** et **Riposte: Frontline** sont pilotés par l'algorithme des bots du jeu
+  (mêmes entrées que les adversaires) pour des déplacements et des tirs réels.
+- **OpenFront** démarre à volume maître 0 sur le web : la capture injecte
+  `settings.audio.master = 0.9` et `settings.audio.resetVersion = 1` dans `localStorage`.
+- **Hexa Chute** n'a aucun son dans le jeu en production : son aperçu reste muet, sans
+  `son: true`.
+- **iStonks** et **ORBIS** n'ont pas d'aperçu vidéo (capture JPG seule).

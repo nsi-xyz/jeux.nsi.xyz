@@ -14,6 +14,7 @@
       "url": "https://avignon-karts.jeux.nsi.xyz/",
       "poster": "media/apercus/avignon-karts.jpg",
       "preview": "media/apercus/avignon-karts-21s.mp4",
+      "son": true,
       "multijoueur": true,
       "order": 1,
       "metrics": {
@@ -39,6 +40,7 @@
       "url": "https://bumper-balls.jeux.nsi.xyz/",
       "poster": "media/apercus/bumper-balls.jpg",
       "preview": "media/apercus/bumper-balls-21s.mp4",
+      "son": true,
       "multijoueur": true,
       "order": 2,
       "metrics": {
@@ -89,6 +91,7 @@
       "url": "https://paintball-3d.jeux.nsi.xyz/",
       "poster": "media/apercus/paintball-3d.jpg",
       "preview": "media/apercus/paintball-3d-21s.mp4",
+      "son": true,
       "multijoueur": true,
       "order": 4,
       "metrics": {
@@ -113,7 +116,6 @@
       "type": "jeu",
       "url": "https://orbis.jeux.nsi.xyz/",
       "poster": "media/apercus/orbis.jpg",
-      "preview": "media/apercus/orbis-21s.mp4",
       "order": 5,
       "metrics": {
         "prompts": 38,
@@ -143,7 +145,6 @@
       "type": "jeu",
       "url": "https://stonks.neuille.xyz/",
       "poster": "media/apercus/stonks.jpg",
-      "preview": "media/apercus/stonks-21s.mp4",
       "multijoueur": true,
       "order": 6,
       "metrics": {
@@ -163,6 +164,7 @@
       "url": "https://riposte.jeux.nsi.xyz/",
       "poster": "media/apercus/riposte.jpg",
       "preview": "media/apercus/riposte-21s.mp4",
+      "son": true,
       "multijoueur": true,
       "order": 1,
       "metrics": {
@@ -191,6 +193,7 @@
       "url": "https://openfront.jeux.nsi.xyz/",
       "poster": "media/apercus/openfront.jpg",
       "preview": "media/apercus/openfront-21s.mp4",
+      "son": true,
       "multijoueur": true,
       "order": 2,
       "metrics": {
@@ -219,6 +222,7 @@
       "url": "https://quakejs.jeux.nsi.xyz/",
       "poster": "media/apercus/quakejs.jpg",
       "preview": "media/apercus/quakejs-21s.mp4",
+      "son": true,
       "multijoueur": true,
       "order": 3,
       "metrics": {

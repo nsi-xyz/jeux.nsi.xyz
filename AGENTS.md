@@ -1,7 +1,7 @@
 # AGENTS.md — jeux.nsi.xyz
 
 > Instructions permanentes pour les agents IA et les développeurs de ce dépôt.
-> Dernière mise à jour : **18 décembre 2026**.
+> Dernière mise à jour : **19 décembre 2026**.
 > À lire en entier avant la première modification.
 
 ---
@@ -106,7 +106,7 @@ jeux.nsi.xyz/
 
 ---
 
-## 4. État des lieux au 18 décembre 2026
+## 4. État des lieux au 19 décembre 2026
 
 | Élément | État |
 |---|---|
@@ -116,7 +116,7 @@ jeux.nsi.xyz/
 | Dépôts élèves | **23 clonés** dans `sources/depots/` |
 | Instances hébergées | **23/23 assemblées** dans `site/jeux/` (~65 Mo) |
 | Aperçus élèves | **23** : 21 s ou 42 s, MP4 + JPG (~265 Mo) |
-| Jeux du prof / portages | **6 + 3** dans `donnees/jeux-enseignant.json`, captures JPG + aperçus MP4 21 s (muets) |
+| Jeux du prof / portages | **6 + 3** dans `donnees/jeux-enseignant.json`, captures JPG + 7 aperçus MP4 21 s (6 avec son ; Hexa Chute sans son ; iStonks et ORBIS en image seule) |
 | Dépendances | Google Fonts et three.js **vendorisés** ; plus de CDN dans le HTML |
 | Métriques | **23 projets élèves** dans `donnees/metriques.json` + métriques des jeux du prof/portages dans `jeux-enseignant.json` (`iStonks` : 150 prompts, 42 666 lignes) |
 | Citations | **23 projets** avec 69 citations relues (3 par jeu) dans `donnees/citations.json` |
@@ -255,11 +255,13 @@ préfère aux valeurs locales ; le manifeste local reste le repli.
 
 Chaque entrée porte aussi `section` : `eleves`, `enseignant` ou `portes`. Les
 entrées de `donnees/jeux-enseignant.json` ont `local: false`, une `url` HTTPS
-externe (sous-domaine `*.jeux.nsi.xyz` ou `stonks.neuille.xyz`), un `poster` et
-un `preview` (MP4 21 s muet) dans `site/media/apercus/`, et éventuellement
-`multijoueur: true`. Leur auteur/classe/année sont `Vincent` / `Enseignant` /
-`2026-2027` (sauf `Stonks` : `Ethan` / `0NSI-2026` / `2026-2027`).
-L'aperçu d'`iStonks` montre la page d'accueil (connexion Google requise pour le jeu).
+externe (sous-domaine `*.jeux.nsi.xyz` ou `stonks.neuille.xyz`), un `poster` et,
+sauf pour `iStonks` et ORBIS (image seule), un `preview` (MP4 21 s) dans
+`site/media/apercus/`, et éventuellement `multijoueur: true`. `son: true` est
+renseigné pour Avignon Karts, Bumper Balls, Paintball 3D, Riposte, OpenFront et
+QuakeJS ; Hexa Chute n'a pas de son dans le jeu et reste sans `son`. Leur
+auteur/classe/année sont `Vincent` / `Enseignant` / `2026-2027` (sauf `Stonks` :
+`Ethan` / `0NSI-2026` / `2026-2027`).
 
 ---
 
@@ -382,11 +384,11 @@ Ne jamais déployer un catalogue `mode: "local"`.
 2. Vérifier l'export API (`count = 23`) puis déployer. *(fait)*
 3. Tester la GitHub Action `publish-jeux` en production. *(fait)*
 4. Ajouter les jeux de l'enseignant, les portages et les captures. *(fait)*
-5. Ajouter leurs aperçus vidéo de 21 s. *(fait, muets ; iStonks : accueil seulement)*
+5. Ajouter leurs aperçus vidéo de 21 s. *(fait : 7 aperçus, 6 avec son ; Hexa Chute sans son dans le jeu ; iStonks et ORBIS en image seule)*
 6. Ajouter une page détail par jeu si nécessaire.
 7. Ajouter des filtres année/classe/type.
 8. Documenter les licences des musiques et modèles 3D.
-9. Ajouter le son aux aperçus des jeux du prof/portages si nécessaire, et une vraie capture de jeu iStonks avec un accès.
+9. Ajouter un son à Hexa Chute (jeu actuellement sans audio) et une vraie capture de jeu iStonks avec un accès.
 
 ---
 
